@@ -1,0 +1,52 @@
+class Product {
+  final int id;
+  final String name;
+  final String description;
+  final double price;
+  final String image;
+  final int idProduct;
+  final String quantity;
+  final int  unit;
+  final double listPrice;
+  final String time;
+late int count=0;
+late int idApi;
+  static final columns = ["id", "name", "description", "price","unit","idProduct","priceList","idApi", "image","quantity","time","count"];
+  Product({required this.id,
+   required this.count,
+    required this.quantity,
+    required this.unit,
+    required this.name,
+    required this.idProduct,
+    required this.time,
+    required this.idApi,
+    required this.listPrice,
+
+    required this.description,required this.price,required this.image});
+  factory Product.fromMap(data) {
+
+    return Product(
+      idApi: data['idApi'],
+      count: data["count"],
+      idProduct: data["idProduct"],
+      listPrice: double.parse( data["priceList"].toString()),
+      id: data['id'],
+      unit: data['unit'],
+      time: data["time"],
+      name:  data['name'],
+      quantity: data["quantity"],
+      description:  data['description'],
+       price:  data['price'].toDouble(),
+       image: data['image'],
+    );
+  }
+  Map<String, dynamic> toMap() => {
+    "count":count,
+    "name": name,
+    "description": description,
+    "price": price,
+    "idApi": id,
+    "time":time,
+    "image": image
+  };
+}

@@ -1,0 +1,309 @@
+// ignore_for_file: prefer_const_constructors_in_immutables, prefer_const_constructors
+
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:arafat/UI/components/app_bar.dart';
+import 'package:arafat/UI/components/shimmer.dart';
+import 'package:arafat/UI/components/textGlobal.dart';
+import 'package:arafat/UI/view/home/home.dart';
+import 'package:arafat/core/model/line_model.dart';
+import 'package:arafat/core/provider/cata_provider.dart';
+import 'package:arafat/core/reusaple_componant/custom_button.dart';
+import 'package:arafat/core/reusaple_componant/navigator.dart';
+
+import 'package:arafat/core/theme/app_colors.dart';
+
+class LastOrderDetail extends StatefulWidget {
+  static const route = "LastOrderDetail";
+  int index;
+  LastOrderDetail({required this.index});
+  @override
+  LastOrderStateDetail createState() => LastOrderStateDetail();
+}
+
+class LastOrderStateDetail extends State<LastOrderDetail> {
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    init();
+  }
+
+  init() async {
+    final validationService = Provider.of<CatProvider>(context, listen: false);
+    //await validationService.getLastOrder();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: barPage(context, " تفاصيل الطلب", 1),
+      // padding: EdgeInsets.zero,
+      // showAppBar: false,
+      body: SingleChildScrollView(
+        child: Container(
+          // height: MediaQuery.of(context).size.height,
+          color: Colors.white,
+          child: Column(
+            children: [
+              Consumer<CatProvider>(builder: (context, provider, child) {
+                if (provider.listLastOrder.hasData) {
+                  if (provider.listLastOrder.data!.isNotEmpty) {
+                    return SizedBox(
+                      height: MediaQuery.of(context).size.height - 60,
+                      child: Padding(
+                        padding: EdgeInsets.all(20),
+                        child: ListView.builder(
+                            padding: EdgeInsets.all(10.0),
+                            itemCount: provider.listLastOrder
+                                .data![widget.index].lastLine.length,
+                            itemBuilder: (BuildContext context, int index) {
+                              return Padding(
+                                  padding: EdgeInsets.all(10.0),
+                                  child: FieldBody(
+                                    index: index,
+                                    lineModel: provider.listLastOrder
+                                        .data![widget.index].lastLine![index],
+                                  ));
+                            }),
+                      ),
+                    );
+                  } else {
+                    return Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Image.asset(
+                            "assets/image/—Pngtree—vector supermarket shopping cart_1460253.png"),
+                        textGlobalBlackBold25(
+                            context: context, text: "ليس لديك طلبات سابقه  "),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 20, right: 20),
+                          child: customElevatedButtonWithIcon(context,
+                              title: "يمكنك تصفح اقسام اخري",
+                              function: () async {
+                            AppNavigator.navigateTo(context, HomeScreen());
+                          },
+                              height: 45,
+                              color: AppColor.white,
+                              backGroundColor: AppColor.liteBlack),
+                        )
+                      ],
+                    );
+                  }
+                } else {
+                  return SizedBox(
+                    height: MediaQuery.of(context).size.height - 10,
+                    child: ListView.builder(
+                        padding: EdgeInsets.all(20.0),
+                        itemCount: 10,
+                        itemBuilder: (BuildContext context, int index) {
+                          return Padding(
+                              padding: EdgeInsets.all(10.0),
+                              child:
+                                  SizedBox(height: 100, child: new Skeleton()));
+                        }),
+                  );
+                }
+              }),
+              //  customShowAllScreen("المنتجات الاكثر طلبا",context),
+              //OfferWidget(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class LastLine extends StatefulWidget {
+  static const route = "LastLine";
+  int index;
+  LastLine({Key? key, required this.index}) : super(key: key);
+
+  @override
+  LastLineState createState() => LastLineState();
+}
+
+class FieldBody2 extends StatelessWidget {
+  late String keey;
+  late String value;
+
+  FieldBody2({required this.value, required this.keey});
+
+  @override
+  Widget build(BuildContext context) {
+    // TODO: implement build
+    return Padding(
+      padding: EdgeInsets.all(20),
+      child: Container(
+        child: Padding(
+            padding: const EdgeInsets.all(10),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    textGlobalBlackBold16(context: context, text: keey),
+                  ],
+                  mainAxisAlignment: MainAxisAlignment.start,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                        child: textGlobalBlackNormal16(
+                            context: context, text: value)),
+                    ElevatedButton(
+                        onPressed: () {},
+                        child: const Icon(Icons.arrow_forward_ios)),
+                  ],
+                ),
+              ],
+            )),
+        decoration: BoxDecoration(
+          color: Colors.grey.shade300,
+          borderRadius: BorderRadius.circular(10),
+        ),
+      ),
+    );
+  }
+}
+
+class LastLineState extends State<LastLine> {
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    init();
+  }
+
+  init() async {
+    final validationService = Provider.of<CatProvider>(context, listen: false);
+    await validationService.getOrderDetails(widget.index);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: barPage(context, "تفاصيل الطلب", 1),
+      // padding: EdgeInsets.zero,
+      // showAppBar: false,
+      body: SingleChildScrollView(
+        child: Container(
+          // height: MediaQuery.of(context).size.height,
+          color: Colors.white,
+          child: Column(
+            children: [
+              Consumer<CatProvider>(builder: (context, provider, child) {
+                if (provider.listLastOrder.hasData) {
+                  if (provider.listLastOrder.data!.isNotEmpty) {
+                    return SizedBox(
+                      height: MediaQuery.of(context).size.height - 10,
+                      child: ListView.builder(
+                          padding: EdgeInsets.all(20.0),
+                          itemCount: provider.lineModeList.length,
+                          itemBuilder: (BuildContext context, int index) {
+                            return Padding(
+                                padding: EdgeInsets.all(10.0),
+                                child: FieldBody2(
+                                    value: provider.lineModeList![index].name,
+                                    keey: " رقم الطلب"));
+                          }),
+                    );
+                  } else {
+                    return Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Image.asset(
+                            "assets/image/—Pngtree—vector supermarket shopping cart_1460253.png"),
+                        textGlobalBlackBold25(
+                            context: context, text: "ليس لديك طلبات سابقه  "),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 20, right: 20),
+                          child: customElevatedButtonWithIcon(context,
+                              title: "يمكنك تصفح اقسام اخري",
+                              function: () async {
+                            AppNavigator.navigateTo(context, HomeScreen());
+                          },
+                              height: 45,
+                              color: AppColor.white,
+                              backGroundColor: AppColor.liteBlack),
+                        )
+                      ],
+                    );
+                  }
+                } else {
+                  return SizedBox(
+                    height: MediaQuery.of(context).size.height - 10,
+                    child: ListView.builder(
+                        padding: EdgeInsets.all(20.0),
+                        itemCount: 10,
+                        itemBuilder: (BuildContext context, int index) {
+                          return Padding(
+                              padding: EdgeInsets.all(10.0),
+                              child:
+                                  SizedBox(height: 100, child: new Skeleton()));
+                        }),
+                  );
+                }
+              }),
+              //  customShowAllScreen("المنتجات الاكثر طلبا",context),
+              //OfferWidget(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class FieldBody extends StatelessWidget {
+  late String keey;
+  late int index;
+  final lineModel;
+  FieldBody({required this.lineModel, required this.index});
+  @override
+  Widget build(BuildContext context) {
+    // TODO: implement build
+    return Padding(
+      padding: EdgeInsets.all(20),
+      child: Container(
+        child: Padding(
+            padding: const EdgeInsets.all(10),
+            child: Column(
+              children: [
+                Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                          child: textGlobalBlackNormal16(
+                              context: context, text: lineModel.name)),
+                    ]),
+                Row(
+                  children: [
+                    textGlobalBlackNormal16(context: context, text: "الكميه :"),
+                    Expanded(
+                        child: textGlobalBlackNormal16(
+                            context: context,
+                            text: lineModel.orderedQty.toString())),
+                  ],
+                ),
+                Row(
+                  children: [
+                    textGlobalBlackNormal16(
+                        context: context, text: "التكلفه :"),
+                    Expanded(
+                        child: textGlobalBlackNormal16(
+                            context: context,
+                            text: lineModel.total.toString())),
+                  ],
+                )
+              ],
+            )),
+        decoration: BoxDecoration(
+          color: Colors.grey.shade300,
+          borderRadius: BorderRadius.circular(10),
+        ),
+      ),
+    );
+  }
+}
