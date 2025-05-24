@@ -51,7 +51,7 @@ dependencies:
   url_launcher: ^6.0.17
   dio: ^5.0.0
   flutter_launcher_icons: ^0.14.3
-
+  visibility_detector: ^0.4.0+2
 dev_dependencies:
    flutter_test:
     sdk: flutter
