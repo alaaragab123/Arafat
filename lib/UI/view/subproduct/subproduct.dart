@@ -1,9 +1,5 @@
 // ignore_for_file: unused_local_variable, invalid_use_of_visible_for_testing_member, invalid_use_of_protected_member, must_be_immutable
 
-import 'package:flutter/material.dart';
-import 'package:arafat/core/provider/user_provider.dart';
-import 'package:flutter/widgets.dart';
-import 'package:provider/provider.dart';
 import 'package:arafat/UI/components/app_bar.dart';
 import 'package:arafat/UI/components/shimmer.dart';
 import 'package:arafat/UI/components/textGlobal.dart';
@@ -12,10 +8,14 @@ import 'package:arafat/core/model/product_model.dart';
 import 'package:arafat/core/model/product_varients_model.dart';
 import 'package:arafat/core/model/providergeneralstate.dart';
 import 'package:arafat/core/provider/cata_provider.dart';
+import 'package:arafat/core/provider/user_provider.dart';
 import 'package:arafat/core/reusaple_componant/navigator.dart';
 import 'package:arafat/core/theme/app_colors.dart';
 import 'package:arafat/helper/costant/constant.dart';
-import '../../../core/model/catageory_model.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:visibility_detector/visibility_detector.dart';
+
 import '../../../core/model/product_local_lite.dart';
 import '../cart/index.dart';
 import '../product/product_details.dart';
@@ -136,15 +136,15 @@ class SubSubdepartmentState extends State<SubSubdepartment> {
                       physics: const NeverScrollableScrollPhysics(),
                       itemCount: provider.listproductState.data!.length,
                       gridDelegate:
-                      const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2),
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 2),
                       itemBuilder: (BuildContext context, int index) {
                         return Row(children: [
                           GestureDetector(
                               onTap: () {},
                               child: ProductWidget(
                                   cataModel:
-                                  provider.listproductState.data![index],
+                                      provider.listproductState.data![index],
                                   index: index)),
                           const SizedBox(height: 50)
                         ]);
@@ -218,212 +218,285 @@ class SubSubdepartmentState extends State<SubSubdepartment> {
   }
 }
 
-class ProductWidget extends StatelessWidget {
+class ProductWidget extends StatefulWidget {
   ProductModel? cataModel;
   int index;
   ProductWidget({required this.cataModel, required this.index});
 
   @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        if ((cataModel!.variantsCount != 1 || cataModel!.unitsMulti == true) ||
-            (cataModel!.variantsCount != 1 && cataModel!.unitsMulti == true) ||
-            (cataModel!.variantsCount == 1 && cataModel!.unitsMulti == true)) {
-          final validationService =
-          Provider.of<CatProvider>(context, listen: false);
-          validationService.getProductPrice(cataModel!.id);
-          validationService.getVariants(index);
-          validationService.getCart();
+  State<ProductWidget> createState() => _ProductWidgetState();
+}
 
-          AppNavigator.navigateTo(
-              context,
-              VariantisIndex(
-                name: cataModel!.displayName,
-                index: index,
-                productModel: cataModel!,
-              ));
-        } else {
-          AppNavigator.navigateTo(
-              context,
-              ProductDetails(
-                productModel: cataModel!,
-                checkId: true,
-                productVarints: ProductVarints(
-                    price: 12,
-                    listPrice: 12,
-                    displayName: "",
-                    imageDisplay: "",
-                    unitOfMeasure: '',
-                    qtyAvailable: '',
-                    des: '',
-                    id: 12,
-                    unitOfMeasureId: 12),
-              ));
+class _ProductWidgetState extends State<ProductWidget> {
+  int productCount = 0;
+
+  @override
+  void didChangeDependencies() async {
+    super.didChangeDependencies();
+    updateProductCount();
+  }
+
+  void updateProductCount() async {
+    // see if this product in the cart
+    await context
+        .read<CatProvider>()
+        .getProductByIdCart(widget.cataModel!.id)
+        .then((product) {
+      setState(
+        () {
+          product != null ? productCount = product.count : productCount = 0;
+        },
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return VisibilityDetector(
+      key: Key(widget.cataModel!.id.toString()),
+      onVisibilityChanged: (info) {
+        if (info.visibleFraction >= 0.5) {
+          updateProductCount();
         }
       },
-      child: Container(
-          width: MediaQuery.of(context).size.width * 0.45, // 45% من عرض الشاشة
-          decoration: BoxDecoration(
-              border: Border.all(color: AppColor.colorLightGray),
-              borderRadius: BorderRadius.circular(5)),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              cataModel!.imageDisplay == ""
-                  ? Image.asset(
-                "assets/image/5a34f90ce4d7a7.2345556715134210689373.png",
-                height: 45,
-              )
-                  : Image.network(
-                cataModel!.imageDisplay.toString(),
-                height: 70,
-                width: MediaQuery.of(context).size.width * 0.45, // 45% من عرض الشاشة
-                // fit: BoxFit.cover, // أو BoxFit.contain حسب الحاجة
-                headers: const {
-                  'Authorization': 'Bearer 0XQaQN02Kci1Vr580j97LwGqLMu9kp',
-                  'Cookie': 'session_id=5f66951b0e3326282569672327d6f7879c8587a7'
-                },
-              ),
-              const SizedBox(
-                height: 10,
-              ),
-              textGlobalBlackBold13(
-                  context: context, text: cataModel!.displayName),
-              cataModel!.variantsCount == 1 && cataModel!.unitsMulti != true
-                  ? Consumer<CatProvider>(builder: (context, provider, child) {
-                return Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    CircleAvatar(
-                        radius: 15,
-                        backgroundColor: AppColor.greenColor,
-                        child: IconButton(
-                          onPressed: () async {
-                            provider.addCounter(index, 0);
+      child: GestureDetector(
+        onTap: () {
+          if ((widget.cataModel!.variantsCount != 1 ||
+                  widget.cataModel!.unitsMulti == true) ||
+              (widget.cataModel!.variantsCount != 1 &&
+                  widget.cataModel!.unitsMulti == true) ||
+              (widget.cataModel!.variantsCount == 1 &&
+                  widget.cataModel!.unitsMulti == true)) {
+            final validationService =
+                Provider.of<CatProvider>(context, listen: false);
+            validationService.getProductPrice(widget.cataModel!.id);
+            validationService.getVariants(widget.index);
+            validationService.getCart();
 
-                            int x = await provider
-                                .getProductByIdCart(cataModel!.id);
+            AppNavigator.navigateTo(
+                context,
+                VariantisIndex(
+                  name: widget.cataModel!.displayName,
+                  index: widget.index,
+                  productModel: widget.cataModel!,
+                ));
+          } else {
+            AppNavigator.navigateTo(
+                context,
+                ProductDetails(
+                  productModel: widget.cataModel!,
+                  checkId: true,
+                  productVarints: ProductVarints(
+                      price: 12,
+                      listPrice: 12,
+                      displayName: "",
+                      imageDisplay: "",
+                      unitOfMeasure: '',
+                      qtyAvailable: '',
+                      des: '',
+                      id: 12,
+                      unitOfMeasureId: 12),
+                ));
+          }
+        },
+        child: Container(
+            width:
+                MediaQuery.of(context).size.width * 0.45, // 45% من عرض الشاشة
+            decoration: BoxDecoration(
+                border: Border.all(color: AppColor.colorLightGray),
+                borderRadius: BorderRadius.circular(5)),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                widget.cataModel!.imageDisplay == ""
+                    ? Image.asset(
+                        "assets/image/5a34f90ce4d7a7.2345556715134210689373.png",
+                        height: 45,
+                      )
+                    : Image.network(
+                        widget.cataModel!.imageDisplay.toString(),
+                        height: 70,
+                        width: MediaQuery.of(context).size.width *
+                            0.45, // 45% من عرض الشاشة
+                        // fit: BoxFit.cover, // أو BoxFit.contain حسب الحاجة
+                        headers: const {
+                          'Authorization':
+                              'Bearer 0XQaQN02Kci1Vr580j97LwGqLMu9kp',
+                          'Cookie':
+                              'session_id=7e1af76c0b4dca004ed7e331665d1eff66e944f4'
+                        },
+                      ),
+                const SizedBox(
+                  height: 10,
+                ),
+                textGlobalBlackBold13(
+                    context: context, text: widget.cataModel!.displayName),
+                widget.cataModel!.variantsCount == 1 &&
+                        widget.cataModel!.unitsMulti != true
+                    ? Consumer<CatProvider>(
+                        builder: (context, provider, child) {
+                        return Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            CircleAvatar(
+                                radius: 15,
+                                backgroundColor: AppColor.greenColor,
+                                child: IconButton(
+                                  onPressed: () async {
+                                    provider.addCounter(widget.index, 0);
+                                    productCount++;
+                                    var product =
+                                        await provider.getProductByIdCart(
+                                            widget.cataModel!.id);
 
-                            if (x == 0) {
-                              provider.addCart(Product(
-                                  id: cataModel!.id,
-                                  quantity: cataModel!.unitOfMeasure,
-                                  count: 1,
-                                  idApi: cataModel!.id,
-                                  unit: cataModel!.unitOfMeasureId,
-                                  name: cataModel!.displayName,
-                                  idProduct: cataModel!.id,
-                                  listPrice: cataModel!.listPrice,
-                                  time: DateTime.now().toIso8601String(),
-                                  description: cataModel!.unitOfMeasure,
-                                  price: cataModel!.price,
-                                  image: provider.listproductState
-                                      .data![index]!.imageDisplay));
-                              provider.addPrice(cataModel!.price);
-                              provider.lengthCart(true);
-                            } else {
-                              provider.updateCart(Product(
-                                  id: cataModel!.id,
-                                  quantity: cataModel!.unitOfMeasure,
-                                  listPrice: cataModel!.listPrice,
-                                  count: ff.f!.count + 1,
-                                  idProduct: cataModel!.id,
-                                  idApi: cataModel!.id,
-                                  unit: cataModel!.unitOfMeasureId,
-                                  name: cataModel!.displayName,
-                                  time: DateTime.now().toIso8601String(),
-                                  description: "",
-                                  price: cataModel!.price,
-                                  image: provider.listproductState
-                                      .data![index]!.imageDisplay));
+                                    // null mean the first time inserted to cart
+                                    if (product == null) {
+                                      provider.addCart(Product(
+                                          id: widget.cataModel!.id,
+                                          quantity:
+                                              widget.cataModel!.unitOfMeasure,
+                                          count: productCount,
+                                          idApi: widget.cataModel!.id,
+                                          unit:
+                                              widget.cataModel!.unitOfMeasureId,
+                                          name: widget.cataModel!.displayName,
+                                          idProduct: widget.cataModel!.id,
+                                          listPrice:
+                                              widget.cataModel!.listPrice,
+                                          time:
+                                              DateTime.now().toIso8601String(),
+                                          description:
+                                              widget.cataModel!.unitOfMeasure,
+                                          price: widget.cataModel!.price,
+                                          image: provider
+                                              .listproductState
+                                              .data![widget.index]
+                                              .imageDisplay));
+                                      provider
+                                          .addPrice(widget.cataModel!.price);
+                                      provider.lengthCart(true);
+                                    } else {
+                                      provider.updateCart(Product(
+                                          id: widget.cataModel!.id,
+                                          quantity:
+                                              widget.cataModel!.unitOfMeasure,
+                                          listPrice:
+                                              widget.cataModel!.listPrice,
+                                          count: productCount,
+                                          idProduct: widget.cataModel!.id,
+                                          idApi: widget.cataModel!.id,
+                                          unit:
+                                              widget.cataModel!.unitOfMeasureId,
+                                          name: widget.cataModel!.displayName,
+                                          time:
+                                              DateTime.now().toIso8601String(),
+                                          description: "",
+                                          price: widget.cataModel!.price,
+                                          image: provider
+                                              .listproductState
+                                              .data![widget.index]
+                                              .imageDisplay));
 
-                              provider.addPrice(cataModel!.price);
-                            }
-                          },
-                          iconSize: 10,
-                          icon: Icon(Icons.add),
-                          color: Colors.white,
-                        )),
-                    textGlobalBlackNormal16(
-                        context: context,
-                        text: provider.listproductState.data![index].count
-                            .toString()),
-                    CircleAvatar(
-                        radius: 15,
-                        backgroundColor: AppColor.redColor,
-                        child: IconButton(
-                          onPressed: () async {
-                            if (provider.listproductState.data![index]
-                                .count !=
-                                0) {
-                              provider.minsPrice(cataModel!.price);
-                            }
-                            if (provider.finalPrice < 0) {
-                              provider.finalPrice = 0;
-                            }
-                            int x = await provider
-                                .getProductByIdCart(cataModel!.id);
-                            provider.minCounter(index, 0);
-                            if (x != 0) {
-                              int count = ff.f!.count;
-                              count = count - 1;
-                              if (count > 1) {
-                                provider.updateCart(Product(
-                                    id: cataModel!.id,
-                                    idProduct: cataModel!.id,
-                                    unit: cataModel!.unitOfMeasureId,
-                                    quantity: cataModel!.unitOfMeasure,
-                                    listPrice: cataModel!.listPrice,
-                                    count: count,
-                                    idApi: cataModel!.id,
-                                    name: cataModel!.displayName,
-                                    time:
-                                    DateTime.now().toIso8601String(),
-                                    description: "",
-                                    price: cataModel!.price,
-                                    image: cataModel!.imageDisplay
-                                        .toString()));
-                              } else {
-                                await provider.deleteCart(ff.f!.id);
-                                provider.lengthCart(false);
-                              }
-                            }
-                          },
-                          iconSize: 10,
-                          icon: Icon(Icons.minimize),
-                          color: Colors.white,
-                        ))
-                  ],
-                );
-              })
-                  : textGlobalBlackNormal16(
-                  context: context, text: "اختر الوحده"),
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    textGlobalBlackBold16(
-                        context: context,
-                        text: cataModel!.unitOfMeasure.toString()),
-                    cataModel!.price != cataModel!.listPrice
-                        ? Wrap(spacing: -15, children: [
-                      textGlobalBlackBold16Line(
-                          context: context,
-                          text: "${cataModel!.price.toString()} ج"),
+                                      provider
+                                          .addPrice(widget.cataModel!.price);
+                                      provider.getCart();
+                                    }
+                                  },
+                                  iconSize: 10,
+                                  icon: Icon(Icons.add),
+                                  color: Colors.white,
+                                )),
+                            textGlobalBlackNormal16(
+                                context: context,
+                                text: productCount.toString()),
+                            CircleAvatar(
+                                radius: 15,
+                                backgroundColor: AppColor.redColor,
+                                child: IconButton(
+                                  onPressed: () async {
+                                    if (productCount != 0) {
+                                      provider
+                                          .minsPrice(widget.cataModel!.price);
+                                    }
+                                    if (provider.finalPrice < 0) {
+                                      provider.finalPrice = 0;
+                                    }
+
+                                    var product =
+                                        await provider.getProductByIdCart(
+                                            widget.cataModel!.id);
+                                    provider.minCounter(widget.index, 0);
+                                    if (productCount > 0) {
+                                      productCount--;
+                                    }
+
+                                    if (product != null) {
+                                      if (productCount > 0) {
+                                        provider.updateCart(Product(
+                                            id: widget.cataModel!.id,
+                                            idProduct: widget.cataModel!.id,
+                                            unit: widget
+                                                .cataModel!.unitOfMeasureId,
+                                            quantity:
+                                                widget.cataModel!.unitOfMeasure,
+                                            listPrice:
+                                                widget.cataModel!.listPrice,
+                                            count: productCount,
+                                            idApi: widget.cataModel!.id,
+                                            name: widget.cataModel!.displayName,
+                                            time: DateTime.now()
+                                                .toIso8601String(),
+                                            description: "",
+                                            price: widget.cataModel!.price,
+                                            image: widget
+                                                .cataModel!.imageDisplay
+                                                .toString()));
+                                      } else {
+                                        await provider
+                                            .deleteCart(widget.cataModel!.id);
+
+                                        provider.lengthCart(false);
+                                      }
+                                    }
+                                  },
+                                  iconSize: 10,
+                                  icon: Icon(Icons.minimize),
+                                  color: Colors.white,
+                                ))
+                          ],
+                        );
+                      })
+                    : textGlobalBlackNormal16(
+                        context: context, text: "اختر الوحده"),
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
                       textGlobalBlackBold16(
                           context: context,
-                          text: "= ${cataModel!.listPrice.toString()} ج")
-                    ])
-                        : textGlobalBlackBold20(
-                        context: context,
-                        text: "= ${cataModel!.price.toString()} ج"),
-                  ],
+                          text: widget.cataModel!.unitOfMeasure.toString()),
+                      widget.cataModel!.price != widget.cataModel!.listPrice
+                          ? Wrap(spacing: -15, children: [
+                              textGlobalBlackBold16Line(
+                                  context: context,
+                                  text:
+                                      "${widget.cataModel!.price.toString()} ج"),
+                              textGlobalBlackBold16(
+                                  context: context,
+                                  text:
+                                      "= ${widget.cataModel!.listPrice.toString()} ج")
+                            ])
+                          : textGlobalBlackBold20(
+                              context: context,
+                              text:
+                                  "= ${widget.cataModel!.price.toString()} ج"),
+                    ],
+                  ),
                 ),
-              ),
-            ],
-          )),
+              ],
+            )),
+      ),
     );
   }
 }
@@ -453,7 +526,7 @@ class Sub extends StatelessWidget {
               children: [
                 Padding(
                     padding:
-                    addSymmetricPaddingSpace(horizontal: 10, vertical: 10),
+                        addSymmetricPaddingSpace(horizontal: 10, vertical: 10),
                     child: Image.asset(
                       "assets/image/5a34f90ce4d7a7.2345556715134210689373.png",
                       width: 70,
@@ -484,8 +557,8 @@ class SubView extends StatelessWidget {
         children: [
           Sub(name: name),
           for (int i = 0;
-          i < validationService.listCompanyState.data!.length;
-          i++)
+              i < validationService.listCompanyState.data!.length;
+              i++)
             GestureDetector(
               onTap: () {
                 validationService.listproductState =
@@ -510,21 +583,21 @@ class SubView extends StatelessWidget {
                           padding: addSymmetricPaddingSpace(
                               horizontal: 10, vertical: 10),
                           child: validationService
-                              .listCompanyState.data![i].imageDisply ==
-                              ""
+                                      .listCompanyState.data![i].imageDisply ==
+                                  ""
                               ? Image.asset(
-                            "assets/image/5a34f90ce4d7a7.2345556715134210689373.png",
-                            width: 70,
-                            height: 40,
-                            fit: BoxFit.contain,
-                          )
+                                  "assets/image/5a34f90ce4d7a7.2345556715134210689373.png",
+                                  width: 70,
+                                  height: 40,
+                                  fit: BoxFit.contain,
+                                )
                               : Image.memory(
-                            validationService
-                                .listCompanyState.data![i].imageDisply,
-                            width: 70,
-                            height: 50,
-                            fit: BoxFit.cover,
-                          ),
+                                  validationService
+                                      .listCompanyState.data![i].imageDisply,
+                                  width: 70,
+                                  height: 50,
+                                  fit: BoxFit.cover,
+                                ),
                         ),
                         textGlobalBlackBold18(
                             context: context,

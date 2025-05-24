@@ -47,11 +47,11 @@ class CatProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  getProductByIdCart(id) async {
+  Future<Product?> getProductByIdCart(id) async {
     try {
-      int x = await catData.getProductById(id);
+      var prodcut = await catData.getProductById(id);
       //   await catData.getProductById(id);
-      return x;
+      return prodcut;
     } catch (ex) {
       rethrow;
     }
@@ -318,5 +318,9 @@ class CatProvider extends ChangeNotifier {
 
   void setWaiting(ProviderGeneralState providerGeneralState) {
     providerGeneralState = ProviderGeneralState(waiting: true);
+  }
+
+  void refresh() {
+    notifyListeners();
   }
 }

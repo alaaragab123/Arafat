@@ -50,99 +50,101 @@ class HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-    drawer: Consumer<UserProvider>(
-      builder: (context, provider, child) {
-        return Drawer(
-          child: Container(
-            color: AppColor.liteBlack,
-            child: Column(
-              children: <Widget>[
-                const SizedBox(
-                  height: 50,
-                ),
+      drawer: Consumer<UserProvider>(
+        builder: (context, provider, child) {
+          return Drawer(
+            child: Container(
+              color: AppColor.liteBlack,
+              child: Column(
+                children: <Widget>[
+                  const SizedBox(
+                    height: 50,
+                  ),
 
-                createDrawerHeader(context),
-                Divider(
-                  color: AppColor.white,
-                  thickness: 1,
-                ),
-                // createImageItem(context: context, onTap:(){}),
-                const Padding(
-                    padding: EdgeInsets.only(left: 20, right: 20),
-                    child: Divider(
-                      thickness: 2,
-                      color: AppColor.liteBlack,
-                    )),
-                CacheHelper.getData(key: "token") != null
-                    ? createDrawerBodyItem(
-                        context: context,
-                        icon: Icons.card_travel,
-                        text: 'عربيتي',
-                        onTap: () {
-                          AppNavigator.navigateTo(context, CartScreen());
-                        })
-                    : const SizedBox(
-                        width: 0,
-                      ),
+                  createDrawerHeader(context),
+                  Divider(
+                    color: AppColor.white,
+                    thickness: 1,
+                  ),
+                  // createImageItem(context: context, onTap:(){}),
+                  const Padding(
+                      padding: EdgeInsets.only(left: 20, right: 20),
+                      child: Divider(
+                        thickness: 2,
+                        color: AppColor.liteBlack,
+                      )),
+                  CacheHelper.getData(key: "token") != null
+                      ? createDrawerBodyItem(
+                          context: context,
+                          icon: Icons.card_travel,
+                          text: 'عربيتي',
+                          onTap: () {
+                            AppNavigator.navigateTo(context, CartScreen());
+                          })
+                      : const SizedBox(
+                          width: 0,
+                        ),
+                  CacheHelper.getData(key: "token") != null
+                      ? createDrawerBodyItem(
+                          context: context,
+                          icon: Icons.bookmark_border,
+                          text: ' الطلبات السابقه',
+                          onTap: () {
+                            AppNavigator.navigateTo(context, LastOrder());
+                          })
+                      : const SizedBox.shrink(),
 
-                createDrawerBodyItem(
-                    context: context,
-                    icon: Icons.bookmark_border,
-                    text: ' الطلبات السابقه',
-                    onTap: () {
-                      AppNavigator.navigateTo(context, LastOrder());
-                    }),
+                  createDrawerBodyItem(
+                      context: context,
+                      icon: Icons.person,
+                      text: 'من نحن',
+                      onTap: () {
+                        AppNavigator.navigateTo(context, Company());
+                      }),
 
-                createDrawerBodyItem(
-                    context: context,
-                    icon: Icons.person,
-                    text: 'من نحن',
-                    onTap: () {
-                      AppNavigator.navigateTo(context, Company());
-                    }),
+                  Consumer<CompanyProvider>(
+                      builder: (context, provider, child) {
+                    if (provider.companyGeneralState.hasData) {
+                      return createDrawerBodyItem(
+                          context: context,
+                          icon: Icons.phone,
+                          text: 'تواصل معنا',
+                          onTap: () {
+                            const String _url = 'https://flutter.dev';
+                            print("Ggggggggggggg");
 
-                Consumer<CompanyProvider>(builder: (context, provider, child) {
-                  if (provider.companyGeneralState.hasData) {
-                    return createDrawerBodyItem(
-                        context: context,
-                        icon: Icons.phone,
-                        text: 'تواصل معنا',
-                        onTap: () {
-                          const String _url = 'https://flutter.dev';
-                          print("Ggggggggggggg");
+                            launch(
+                                'tel: ${provider.companyGeneralState.data!.phone}');
+                            //    AppNavigator.navigateTo(context, Profile ());
+                          });
+                    } else {
+                      return SizedBox.shrink();
+                    }
+                  }),
+                  CacheHelper.getData(key: "token") != null
+                      ? createDrawerBodyItem(
+                          context: context,
+                          icon: Icons.exit_to_app,
+                          text: 'تسجيل الخروج',
+                          onTap: () {
+                            CacheHelper.removeData(key: "token");
+                            provider.listen();
+                            //    AppNavigator.navigateTo(context, Profile ());
+                          })
+                      : SizedBox(
+                          width: 0,
+                        ),
 
-                          launch(
-                              'tel: ${provider.companyGeneralState.data!.phone}');
-                          //    AppNavigator.navigateTo(context, Profile ());
-                        });
-                  } else {
-                    return SizedBox.shrink();
-                  }
-                }),
-                CacheHelper.getData(key: "token") != null
-                    ? createDrawerBodyItem(
-                        context: context,
-                        icon: Icons.exit_to_app,
-                        text: 'تسجيل الخروج',
-                        onTap: () {
-                          CacheHelper.removeData(key: "token");
-                          provider.listen();
-                          //    AppNavigator.navigateTo(context, Profile ());
-                        })
-                    : SizedBox(
-                        width: 0,
-                      ),
-
-                Image.asset(
-                  "assets/image/ty.jpg",
-                  height: 180,
-                ),
-              ],
+                  Image.asset(
+                    "assets/image/ty.jpg",
+                    height: 180,
+                  ),
+                ],
+              ),
             ),
-          ),
-        );
-      },
-    ),
+          );
+        },
+      ),
       appBar: AppBar(
         iconTheme: IconThemeData(color: Colors.black),
         centerTitle: true,
@@ -182,11 +184,10 @@ class HomeScreenState extends State<HomeScreen> {
                         heightImage: 130,
                       ));
                   //    return SizedBox(height: 200,child: Progress());
-
                 }
               }),
 
-            //  customShowAllScreen("تصفح الاقسام", context),
+              //  customShowAllScreen("تصفح الاقسام", context),
               Consumer<CatProvider>(builder: (context, provider, child) {
                 if (provider.listCatGeneralState.hasData) {
                   return CategoryWidget();

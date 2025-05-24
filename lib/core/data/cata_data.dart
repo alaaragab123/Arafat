@@ -7,6 +7,7 @@ import 'package:arafat/core/model/product_varients_model.dart';
 import 'package:arafat/core/model/subdepmodel.dart';
 import 'package:arafat/core/network/local/sqlite.dart';
 import 'package:arafat/core/network/remote/serviceshandler.dart';
+import 'package:flutter/material.dart';
 
 import '../network/local/cache_helper.dart';
 
@@ -31,11 +32,11 @@ class CatData {
     }
   }
 
-  getProductById(id) async {
+  Future<Product?> getProductById(id) async {
     try {
-      int x = await sqLiteDbProvider.getProductById(id);
-      print(x);
-      return x;
+      var product = await sqLiteDbProvider.getProductById(id);
+      print(product);
+      return product;
     } catch (ex) {
       rethrow;
     }
@@ -88,7 +89,7 @@ class CatData {
       List<LastOrderModel> lastOrderList = [];
 
       int id = await CacheHelper.getData(key: "id");
-      print(id);
+      print("customer_id: $id");
       var response = await ServicesHandler().getService(
         urlSuffix: "last/orders?csutomer_id=${id.toString()}",
       );
@@ -184,8 +185,7 @@ class CatData {
     List<ProductModel> listItem = [];
     var response = await ServicesHandler().getService(
       urlSuffix:
-          // "get_product?categ_id=${name.toString()}&mcateg_id=${nameCata.toString()}",
-          "get_product?mcateg_id=${name.toString()}",
+      "get_product?categ_id=${name.toString()}&mcateg_id=${nameCata.toString()}",
     );
     print('FromApi====================${response}');
     response["result"].forEach((v) {

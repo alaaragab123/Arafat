@@ -1,3 +1,5 @@
+import 'package:arafat/core/network/local/cache_helper.dart';
+import 'package:arafat/core/reusaple_componant/show_login_dialog.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -92,7 +94,10 @@ class BodyCart extends StatelessWidget {
                 child: customElevatedButtonWithIcon(context,
                     title: "تاكيد الطلب", function: () async {
                   provider.price();
-                  AppNavigator.navigateTo(context, DetailsOrder());
+                  //todo check if he is loggedin first
+                  CacheHelper.getData(key: "token") != null
+                      ? AppNavigator.navigateTo(context, DetailsOrder())
+                      : showLoginDialog(context);
                 },
                     height: 45,
                     color: AppColor.white,
@@ -154,7 +159,7 @@ class CartItem extends StatelessWidget {
                   headers: const {
                     'Authorization': 'Bearer 0XQaQN02Kci1Vr580j97LwGqLMu9kp',
                     'Cookie':
-                        'session_id=5f66951b0e3326282569672327d6f7879c8587a7'
+                        'session_id=7e1af76c0b4dca004ed7e331665d1eff66e944f4'
                   }),
 
               //  Image.asset("assets/image/5a34f90ce4d7a7.2345556715134210689373.png",width: 140,height: 90,),
@@ -192,7 +197,7 @@ class CartItem extends StatelessWidget {
                   backgroundColor: AppColor.liteBlack,
                   child: IconButton(
                     onPressed: () async {
-                      await validationService.deleteCart(product.id);
+                      await validationService.deleteCart(product.idProduct);
                       validationService.getCart();
                     },
                     iconSize: 20,

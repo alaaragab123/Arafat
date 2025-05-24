@@ -1,6 +1,3 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:arafat/UI/components/app_bar.dart';
 import 'package:arafat/UI/components/progress.dart';
 import 'package:arafat/UI/view/home/home.dart';
@@ -10,6 +7,8 @@ import 'package:arafat/core/provider/user_provider.dart';
 import 'package:arafat/core/reusaple_componant/custom_button.dart';
 import 'package:arafat/core/reusaple_componant/navigator.dart';
 import 'package:arafat/core/theme/app_colors.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class DetailsOrder extends StatelessWidget {
   @override
@@ -45,9 +44,9 @@ class DetailsOrder extends StatelessWidget {
                         _showLoadingDialog(context);
 
                         final validationService =
-                        Provider.of<CatProvider>(context, listen: false);
+                            Provider.of<CatProvider>(context, listen: false);
                         final validationService2 =
-                        Provider.of<UserProvider>(context, listen: false);
+                            Provider.of<UserProvider>(context, listen: false);
 
                         var response = await validationService.salesOrder(
                           provider.userState.data!.id,
@@ -116,5 +115,3 @@ void _showSuccessDialog(BuildContext context) {
     },
   );
 }
-
-

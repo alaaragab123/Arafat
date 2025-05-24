@@ -1,3 +1,4 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
 class Product {
   final int id;
   final String name;
@@ -49,4 +50,9 @@ late int idApi;
     "time":time,
     "image": image
   };
+
+  @override
+  String toString() {
+    return 'Product(id: $id, name: $name, description: $description, price: $price, image: $image, idProduct: $idProduct, quantity: $quantity, unit: $unit, listPrice: $listPrice, time: $time, count=0: $count=0, idApi: $idApi)';
+  }
 }

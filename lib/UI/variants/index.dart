@@ -117,7 +117,6 @@ class VariantisIndexState extends State<VariantisIndex> {
           //         ));
           //   },
           // );
-
         } else {
           return Container(
               height: MediaQuery.of(context).size.height,
@@ -361,14 +360,14 @@ class CartItem extends StatelessWidget {
                                         Provider.of<CatProvider>(context,
                                             listen: false);
 
-                                    int x = await validationService
+                                    var product = await validationService
                                         .getProductByIdCart(int.parse(
                                             cataModel!.id.toString() +
                                                 productPrice.id.toString()));
                                     print(int.parse(cataModel!.id.toString() +
                                         productPrice.id.toString()));
                                     provider.addCounter(index, 1);
-                                    if (x == 0) {
+                                    if (product == null) {
                                       validationService.addCart(Product(
                                           id: cataModel!.id,
                                           quantity: productPrice.unit,
@@ -427,7 +426,6 @@ class CartItem extends StatelessWidget {
                                               .addPrice(productPrice.price);
 //provider.lengthCart(true);
 // provider.notifyListeners();
-
                                     }
                                     //    displaySnackBar(context, "تمت الاضافه");
                                   } else {
@@ -455,11 +453,12 @@ class CartItem extends StatelessWidget {
                                     provider.minsPrice(productPrice.price);
                                   }
 
-                                  int x = await provider.getProductByIdCart(
-                                      int.parse(cataModel!.id.toString() +
-                                          productPrice.id.toString()));
+                                  var product =
+                                      await provider.getProductByIdCart(
+                                          int.parse(cataModel!.id.toString() +
+                                              productPrice.id.toString()));
 
-                                  if (x != 0) {
+                                  if (product != null) {
                                     validationService.minCounter(index, 1);
                                     int count = ff.f!.count;
                                     count = count - 1;

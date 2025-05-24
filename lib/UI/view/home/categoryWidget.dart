@@ -33,7 +33,7 @@ class CategoryWidget extends StatelessWidget {
               validationService.listSubGeneralState =
                   ProviderGeneralState(waiting: true);
                 //  print('id_value=  ${validationService.listCatGeneralState.data![index].id .toString()}');
-             /* AppNavigator.navigateTo(
+             AppNavigator.navigateTo(
                   context,
 
                    SubScreen(
@@ -41,16 +41,16 @@ class CategoryWidget extends StatelessWidget {
                         .toString(),
                     name: validationService
                         .listCatGeneralState.data![index].displayName,
-                  ));*/
-
-              AppNavigator.navigateTo(
-                  context,
-                  SubSubdepartment(
-                    sortProduct: 0,
-                    id: validationService.listCatGeneralState.data![index].id.toString(),
-                    name: validationService
-                        .listCatGeneralState.data![index].displayName,
                   ));
+
+              // AppNavigator.navigateTo(
+              //     context,
+              //     SubSubdepartment(
+              //       sortProduct: 0,
+              //       id: validationService.listCatGeneralState.data![index].id.toString(),
+              //       name: validationService
+              //           .listCatGeneralState.data![index].displayName,
+              //     ));
             },
             child: Column(
               children: [

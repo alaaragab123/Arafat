@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'package:flutter/material.dart';
 import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqflite.dart';
@@ -51,32 +52,27 @@ class SQLiteDbProvider {
       print(product.idApi);
       products.add(product);
     });
+    debugPrint("list of products: $products");
+
     return products;
   }
 
-  Future getProductById(int id) async {
+  Future<Product?> getProductById(int id) async {
     print(id);
-    print(".....");
+    print("..... $id");
     final db = await database;
     var result = await db!.query(
       "Product",
-      where: "idApi = ${id.toString()}",
+      where: "idProduct = ${id.toString()}",
     );
-
+    debugPrint("product by id $id: $result");
     if (result.isNotEmpty) {
-      print(result);
-      result.forEach((element) {
-
-        ff.f = Product.fromMap(element);
-      });
-      print("ggg");
-print(ff.f!.id);
-      return 200;
+      return Product.fromMap(result.first);
     } else {
       print("ffff");
 
 //      print(ff.f!.id);
-      return 0;
+      return null;
     }
   }
 
@@ -116,14 +112,15 @@ print(ff.f!.id);
     print(product.idApi);
     var result = await db!.update(
       "Product", product.toMap(),
-      where: "idApi = ${product.idApi}", //whereArgs: [product.id]
+      where: "idProduct = ${product.idProduct}", //whereArgs: [product.id]
     );
     return result;
   }
 
   delete(int id) async {
     final db = await database;
-    db!.delete("Product", where: "id = ?", whereArgs: [id]);
+    int noOfRowsAffected = await db!.delete("Product", where: "idProduct = ?", whereArgs: [id]);
+    debugPrint("delete product from sqlite where id = $id, and the number of rows affected: $noOfRowsAffected");
   }
 
   deleteAll() async {
