@@ -293,6 +293,9 @@ class CatProvider extends ChangeNotifier {
   }
 
   getProductsByName(name, nameCata) async {
+    print("=== from getProductsByName ===");
+    print("name: $name");
+    print("nameCata: $nameCata");
     List<ProductModel> getProducts = [];
     listproductState = ProviderGeneralState(waiting: true);
     getProducts = await catData.getSubSubItemByName( name, nameCata);

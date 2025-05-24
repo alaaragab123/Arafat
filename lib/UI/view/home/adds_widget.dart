@@ -21,6 +21,7 @@ class AddsWidget extends StatelessWidget {
               sortProduct: 2,
               id: "",
               name: "العروض",
+              mcateg: '',
             ));
       },
       child: ImageSlideshow(

@@ -25,8 +25,9 @@ class SubSubdepartment extends StatefulWidget {
   String id;
   String name;
   int sortProduct;
+  String mcateg;
   SubSubdepartment(
-      {required this.sortProduct, required this.id, required this.name});
+      {required this.sortProduct, required this.id, required this.name,required this.mcateg});
   @override
   SubSubdepartmentState createState() => SubSubdepartmentState();
 }
@@ -54,15 +55,17 @@ class SubSubdepartmentState extends State<SubSubdepartment> {
 
     switch (widget.sortProduct) {
       case 1:
-        validationService.getProductsByName(widget.name, "");
+        validationService.getProductsByName(widget.name, widget.mcateg);
         break;
       case 0:
-        validationService.getProductsByName(widget.name, "");
+        validationService.getProductsByName(widget.name, widget.mcateg);
         break;
       case 2:
         validationService.getProductPromo();
         break;
     }
+    print("name://// ${widget.name}");
+    print("namecateg:/// ${widget.mcateg}");
   }
 
   @override

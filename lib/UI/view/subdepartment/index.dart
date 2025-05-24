@@ -54,7 +54,7 @@ class SubScreenState extends State<SubScreen> {
               Consumer<CatProvider>(builder: (context, provider, child) {
                 if (provider.listSubGeneralState.hasData) {
                   if (provider.listSubGeneralState.data!.isNotEmpty) {
-                    return SubView();
+                    return SubView(mcateg: widget.name,);
                   } else {
                     return Column(
                       mainAxisAlignment: MainAxisAlignment.center,

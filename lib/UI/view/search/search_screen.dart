@@ -101,6 +101,7 @@ class SearchScreen extends StatelessWidget {
                         id: "12",
                         name: controllerSearch.text,
                         sortProduct: 1,
+                        mcateg: '',
                       ));
                 },
                     height: 45,

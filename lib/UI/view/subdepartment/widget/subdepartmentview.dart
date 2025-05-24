@@ -10,6 +10,9 @@ import 'package:arafat/core/theme/app_colors.dart';
 import 'package:arafat/helper/costant/constant.dart';
 
 class SubView extends StatelessWidget {
+  String mcateg;
+  SubView(
+      {required this.mcateg});
   @override
 
 
@@ -40,6 +43,7 @@ class SubView extends StatelessWidget {
                     id: validationService.listSubGeneralState.data![index].id,
                     name: validationService
                         .listSubGeneralState.data![index].displayName,
+                    mcateg: mcateg,
                   ));
                   print("name======${validationService.listSubGeneralState.data![index].displayName}");
             },
