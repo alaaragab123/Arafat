@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id "com.android.application"
     id "kotlin-android"
@@ -5,8 +7,14 @@ plugins {
     id "dev.flutter.flutter-gradle-plugin"
 }
 
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file("key.properties")
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(keystorePropertiesFile.newInputStream())
+}
+
 android {
-    namespace = "com.example.elnada"
+    namespace 'com.arafat.arafat'
     compileSdk = 34
     ndkVersion = "25.1.8937393"
 
@@ -16,11 +24,11 @@ android {
     }
 
     kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_1_8
+        jvmTarget = JavaVersion.VERSION_1_8.toString()
     }
 
     defaultConfig {
-        applicationId = "com.example.elnada"
+        applicationId = "com.arafat.arafat"
         minSdkVersion 24
         targetSdkVersion 34
         versionCode = 1 // رقم الإصدار الخاص بالتطبيق.
@@ -28,27 +36,35 @@ android {
         multiDexEnabled = true
     }
 
+    signingConfigs {
+        release {
+            keyAlias = keystoreProperties["keyAlias"]
+            keyPassword = keystoreProperties["keyPassword"]
+            storeFile = keystoreProperties["storeFile"] ? file(keystoreProperties["storeFile"]) : null
+            storePassword = keystoreProperties["storePassword"]
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.debug
+            signingConfig signingConfigs.release
+
         }
     }
 
     applicationVariants.all { variant ->
-        variant.outputs.each { output ->
+        variant.outputs.all { output ->
             if (variant.buildType.name == "release") {
-                output.outputFileName = "arafat.apk"  // الاسم الجديد
+                output.outputFileName = "arafat.apk"  // الاسم الجديد لملف الـ APK
             }
         }
     }
-
 }
 
 flutter {
     source = "../.."
 }
+
 dependencies {
     implementation 'com.android.support:multidex:1.0.3'
 }
