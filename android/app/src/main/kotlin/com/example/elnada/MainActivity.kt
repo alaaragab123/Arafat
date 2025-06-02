@@ -1,4 +1,4 @@
-package com.example.elnada
+package com.arafat.arafat
 
 import io.flutter.embedding.android.FlutterActivity
 

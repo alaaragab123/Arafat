@@ -1,5 +1,6 @@
 // ignore_for_file: prefer_const_constructors_in_immutables, prefer_const_constructors, unused_local_variable
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:arafat/UI/view/cart/index.dart';
 import 'package:arafat/UI/view/company_info/index.dart';
@@ -121,6 +122,48 @@ class HomeScreenState extends State<HomeScreen> {
                       return SizedBox.shrink();
                     }
                   }),
+                CacheHelper.getData(key: "token") != null
+                ? InkWell(
+              onTap: () {
+                CacheHelper.removeData(key: "token");
+                provider.listen();
+              },
+              child: Container(
+                height: 70,
+                width: double.infinity,
+                padding: EdgeInsets.only(right: 8),
+
+                child: const Row(
+                  children: [
+                    Row(
+                      children: [
+                        Padding(padding: EdgeInsets.only(right: 16)),
+                        Icon(
+                          Icons.person_remove_alt_1_rounded,
+                          color: Colors.black,
+                        ),
+                        Padding(
+                          padding: EdgeInsets.only(right: 8),
+                          child: Text(
+                            " حذف الحساب",
+                            style: TextStyle(
+                                fontSize: 19,
+
+                                color: Colors.white,fontWeight: FontWeight.bold),
+                          ),
+                        )
+                      ],
+                    ),
+                    SizedBox(
+                      width: 5,
+                    )
+                  ],
+                ),
+              ),
+            )
+                : const SizedBox(
+              width: 0,
+            ),
                   CacheHelper.getData(key: "token") != null
                       ? createDrawerBodyItem(
                           context: context,
