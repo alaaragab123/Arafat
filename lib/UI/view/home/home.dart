@@ -213,6 +213,7 @@ class HomeScreenState extends State<HomeScreen> {
         child: Container(
           color: Colors.white,
           child: Column(
+             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Consumer<CatProvider>(builder: (context, provider, child) {
                 if (provider.listPromoGeneralState.hasData) {

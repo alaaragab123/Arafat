@@ -58,7 +58,7 @@ class MyApp extends StatelessWidget {
           localizationsDelegates: context.localizationDelegates,
           supportedLocales: context.supportedLocales,
           locale: Locale("ar-eg"),
-          title: 'عرفات للمنظفات',
+          title: 'الدكانه',
           theme: AppTheme.data,
           debugShowCheckedModeBanner: false,
           //home: //SubDepartment(),

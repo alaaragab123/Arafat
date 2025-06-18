@@ -3,7 +3,7 @@
 
     <application
         android:usesCleartextTraffic="true"
-        android:label="arafat"
+        android:label="الدكانه"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

@@ -37,23 +37,12 @@ class _SplashScreenState extends State<SplashScreen> {
           color: AppColor.white,
           width: size.width,
           child: Padding(
-              padding: EdgeInsets.all(20),
-              child: Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Image.asset(
-                    'assets/image/ty.jpg',
-                    fit: BoxFit.cover,
-                    height: 130,
-                  ),
-                  SizedBox(height: 10,),
-                  Text('عرفات للمنظفات',style: TextStyle(fontSize: 23,fontWeight: FontWeight.w800),),
-                  CircularProgressIndicator(
-                    color: AppColor.white,
-                  )
-                ],
-              ))),
+              padding: EdgeInsets.all(0),
+              child: Image.asset(
+                'assets/image/waiting.png',
+                fit: BoxFit.fill,
+                height: MediaQuery.of(context).size.height,
+              ),),
         ),
       ),
     );

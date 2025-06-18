@@ -26,7 +26,7 @@ class AddsWidget extends StatelessWidget {
       },
       child: ImageSlideshow(
         width: double.infinity,
-        height: 200,
+
         initialPage: 0,
         indicatorColor: Colors.blue,
         indicatorBackgroundColor: Colors.grey,
@@ -42,8 +42,11 @@ class AddsWidget extends StatelessWidget {
               i++)
             validationService.listPromoGeneralState.data![i].imageDisplay == ""
                 ? Image.asset(
-                    'assets/image/hh.jpg',
-                    fit: BoxFit.fill,
+                    'assets/image/gg.png',
+
+
+              width: double.infinity,
+              fit: BoxFit.fill,
                   )
                 : Image.memory(validationService
                     .listPromoGeneralState.data![i].imageDisplay),
