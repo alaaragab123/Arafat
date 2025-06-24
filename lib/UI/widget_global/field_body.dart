@@ -32,9 +32,7 @@ class FieldBody extends StatelessWidget {
                           child: textGlobalBlackNormal16(
                               context: context, text: value));
                     }),
-                    ElevatedButton(
-                        onPressed: () {},
-                        child: const Icon(Icons.arrow_forward_ios)),
+
                   ],
                 ),
               ],
