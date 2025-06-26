@@ -211,7 +211,13 @@ class HomeScreenState extends State<HomeScreen> {
       // showAppBar: false,
       body: SingleChildScrollView(
         child: Container(
-          color: Colors.white,
+          decoration: const BoxDecoration(
+            image: DecorationImage(
+              image: AssetImage("assets/image/Background.png"),
+              fit: BoxFit.cover,
+            ),
+          ),
+
           child: Column(
              crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -220,12 +226,12 @@ class HomeScreenState extends State<HomeScreen> {
                   return AddsWidget();
                 } else {
                   return Padding(
-                      padding: EdgeInsets.all(20),
+                      padding: EdgeInsets.only(top: 0,right: 0,bottom: 0,left: 0),
                       child: Skeleton2(
-                        height: 200,
-                        width: MediaQuery.of(context).size.width - 20,
-                        widthImage: 200,
-                        heightImage: 130,
+                        height: 270,
+                        width: MediaQuery.of(context).size.width,
+                        widthImage: double.infinity,
+                        heightImage: 200,
                       ));
                   //    return SizedBox(height: 200,child: Progress());
                 }

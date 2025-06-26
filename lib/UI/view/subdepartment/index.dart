@@ -40,66 +40,67 @@ class SubScreenState extends State<SubScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: barPage(context, widget.name , 1),
+      backgroundColor: Colors.white,
       // padding: EdgeInsets.zero,
       // showAppBar: false,
-      body: SingleChildScrollView(
-        child: Container(
-          // height: MediaQuery.of(context).size.height,
-          color: Colors.white,
-          child: Column(
-            children: [
-              Row(children: [
-                textGlobalBlackBold16(context: context, text: widget.name),
-              ]),
-              Consumer<CatProvider>(builder: (context, provider, child) {
-                if (provider.listSubGeneralState.hasData) {
-                  if (provider.listSubGeneralState.data!.isNotEmpty) {
-                    return SubView(mcateg: widget.name,);
-                  } else {
-                    return Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Image.asset(
-                            "assets/image/—Pngtree—vector supermarket shopping cart_1460253.png"),
-                        textGlobalBlackBold25(
-                            context: context, text: "لم تتوفر اقسام  "),
-                        Padding(
-                          padding: const EdgeInsets.only(left: 20, right: 20),
-                          child: customElevatedButtonWithIcon(context,
-                              title: "يمكنك تصفح اقسام اخري",
-                              function: () async {
-                            AppNavigator.navigateTo(context, HomeScreen());
-                          },
-                              height: 45,
-                              color: AppColor.white,
-                              backGroundColor: AppColor.liteBlack),
-                        )
-                      ],
-                    );
-                  }
-                } else {
-                  return SizedBox(
-                    height: MediaQuery.of(context).size.height - 200,
-                    child: GridView.builder(
-                      primary: true,
-                      shrinkWrap: true,
-                      addAutomaticKeepAlives: true,
-                      scrollDirection: Axis.vertical,
-                      physics: NeverScrollableScrollPhysics(),
-                      itemCount: 6,
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 3),
-                      itemBuilder: (context, index) => const NewsCardSkelton(),
-                    ),
-                  );
-                }
-              }),
-              //  customShowAllScreen("المنتجات الاكثر طلبا",context),
-              //OfferWidget(),
-            ],
+      body: Stack(
+        children: [
+          Container(
+            decoration: const BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage("assets/image/Background.png"),
+                fit: BoxFit.cover, // خليها cover علشان تملى الشاشة كلها
+              ),
+            ),
           ),
-        ),
-      ),
+
+          SingleChildScrollView(
+            child: Container(
+
+              // height: MediaQuery.of(context).size.height,
+
+              child: Column(
+                children: [
+                  Row(children: [
+                    textGlobalBlackBold16(context: context, text: widget.name),
+                  ]),
+                  Consumer<CatProvider>(builder: (context, provider, child) {
+                    if (provider.listSubGeneralState.hasData) {
+                      if (provider.listSubGeneralState.data!.isNotEmpty) {
+                        return SubView(mcateg: widget.name,);
+                      } else {
+                        return Container(
+                          width: MediaQuery.of(context).size.width,
+
+                          child: Image.asset(
+                              "assets/image/hk.jpg"),
+                        );
+                      }
+                    } else {
+                      return SizedBox(
+                        height: MediaQuery.of(context).size.height - 200,
+                        child: GridView.builder(
+                          primary: true,
+                          shrinkWrap: true,
+                          addAutomaticKeepAlives: true,
+                          scrollDirection: Axis.vertical,
+                          physics: NeverScrollableScrollPhysics(),
+                          itemCount: 6,
+                          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 3),
+                          itemBuilder: (context, index) => const NewsCardSkelton(),
+                        ),
+                      );
+                    }
+                  }),
+                  //  customShowAllScreen("المنتجات الاكثر طلبا",context),
+                  //OfferWidget(),
+                ],
+              ),
+            ),
+          ),
+        ],
+      )
     );
   }
 }

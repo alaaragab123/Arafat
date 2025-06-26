@@ -17,62 +17,75 @@ class DetailsOrder extends StatelessWidget {
 
     return Scaffold(
       appBar: barPage(context, "تفاصيل الاوردر", 0),
-      body: Consumer<UserProvider>(
-        builder: (context, provider, child) {
-          if (provider.userState.hasData) {
-            return SingleChildScrollView(
-              child: Column(
-                children: [
-                  FieldBody(
-                    value: validationService.finalPrice.toString(),
-                    keey: " تكلفة الاوردر قبل الخصم",
-                  ),
-                  FieldBody(
-                    value: validationService.finalPriceList.toString(),
-                    keey: " تكلفة الاوردر بعد الخصم",
-                  ),
-                  FieldBody(
-                    value: provider.userState.data!.deliveryCost,
-                    keey: "تكلفة التوصيل",
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 20, right: 20),
-                    child: customElevatedButtonWithIcon(
-                      context,
-                      title: "تاكيد الطلب",
-                      function: () async {
-                        _showLoadingDialog(context);
+      body: Stack(
+        children: [
 
-                        final validationService =
+          Container(
+            decoration: const BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage("assets/image/Background.png"),
+                fit: BoxFit.cover, // خليها cover علشان تملى الشاشة كلها
+              ),
+            ),
+          ),
+          Consumer<UserProvider>(
+            builder: (context, provider, child) {
+              if (provider.userState.hasData) {
+                return SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      FieldBody(
+                        value: validationService.finalPrice.toString(),
+                        keey: " تكلفة الاوردر قبل الخصم",
+                      ),
+                      FieldBody(
+                        value: validationService.finalPriceList.toString(),
+                        keey: " تكلفة الاوردر بعد الخصم",
+                      ),
+                      FieldBody(
+                        value: provider.userState.data!.deliveryCost,
+                        keey: "تكلفة التوصيل",
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 20, right: 20),
+                        child: customElevatedButtonWithIcon(
+                          context,
+                          title: "تاكيد الطلب",
+                          function: () async {
+                            _showLoadingDialog(context);
+
+                            final validationService =
                             Provider.of<CatProvider>(context, listen: false);
-                        final validationService2 =
+                            final validationService2 =
                             Provider.of<UserProvider>(context, listen: false);
 
-                        var response = await validationService.salesOrder(
-                          provider.userState.data!.id,
-                          validationService2.userState.data!.deliveryCost,
-                          validationService2.userState.data!.deliveryItem,
-                        );
+                            var response = await validationService.salesOrder(
+                              provider.userState.data!.id,
+                              validationService2.userState.data!.deliveryCost,
+                              validationService2.userState.data!.deliveryItem,
+                            );
 
-                        Navigator.pop(context);
+                            Navigator.pop(context);
 
-                        if (response == 200) {
-                          _showSuccessDialog(context);
-                        }
-                      },
-                      height: 45,
-                      color: AppColor.fillColor,
-                      backGroundColor: Colors.black,
-                    ),
+                            if (response == 200) {
+                              _showSuccessDialog(context);
+                            }
+                          },
+                          height: 45,
+                          color: AppColor.fillColor,
+                          backGroundColor: Colors.black,
+                        ),
+                      ),
+                    ],
                   ),
-                ],
-              ),
-            );
-          } else {
-            return Progress();
-          }
-        },
-      ),
+                );
+              } else {
+                return Progress();
+              }
+            },
+          ),
+        ],
+      )
     );
   }
 }

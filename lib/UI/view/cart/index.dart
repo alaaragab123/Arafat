@@ -55,35 +55,48 @@ class BodyCart extends StatelessWidget {
         appBar: barPage(context, "عربيتي", 0),
         // padding: EdgeInsets.zero,
         // showAppBar: false,
-        body: Consumer<CatProvider>(builder: (context, provider, child) {
-          if (provider.listCartState.hasData) {
-            if (provider.listCartState.data!.isNotEmpty) {
-              return ListCart();
-            } else {
-              return Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Image.asset(
-                      "assets/image/—Pngtree—vector supermarket shopping cart_1460253.png"),
-                  textGlobalBlackBold25(
-                      context: context, text: "لا يوجد  لديك منتجات "),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 20, right: 20),
-                    child: customElevatedButtonWithIcon(context,
-                        title: "املا عربيتك", function: () async {
-                      AppNavigator.navigateTo(context, HomeScreen());
-                    },
-                        height: 45,
-                        color: AppColor.white,
-                        backGroundColor: AppColor.liteBlack),
-                  )
-                ],
-              );
-            }
-          } else {
-            return Progress();
-          }
-        }),
+        body: Stack(
+          children: [
+
+            Container(
+              decoration: const BoxDecoration(
+                image: DecorationImage(
+                  image: AssetImage("assets/image/Background.png"),
+                  fit: BoxFit.cover, // خليها cover علشان تملى الشاشة كلها
+                ),
+              ),
+            ),
+            Consumer<CatProvider>(builder: (context, provider, child) {
+              if (provider.listCartState.hasData) {
+                if (provider.listCartState.data!.isNotEmpty) {
+                  return ListCart();
+                } else {
+                  return Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Image.asset(
+                          "assets/image/—Pngtree—vector supermarket shopping cart_1460253.png"),
+                      textGlobalBlackBold25(
+                          context: context, text: "لا يوجد  لديك منتجات "),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 20, right: 20),
+                        child: customElevatedButtonWithIcon(context,
+                            title: "املا عربيتك", function: () async {
+                              AppNavigator.navigateTo(context, HomeScreen());
+                            },
+                            height: 45,
+                            color: AppColor.white,
+                            backGroundColor: AppColor.liteBlack),
+                      )
+                    ],
+                  );
+                }
+              } else {
+                return Progress();
+              }
+            })
+          ],
+        ),
         floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
         floatingActionButton:
             Consumer<CatProvider>(builder: (context, provider, child) {

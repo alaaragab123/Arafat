@@ -75,9 +75,9 @@ class SubView extends StatelessWidget {
                           : Image.memory(
                               validationService
                                   .listSubGeneralState.data![index].imageDisply,
-                              width: 100,
+                              width: double.infinity,
                               height: 60,
-                              fit: BoxFit.contain,
+                              fit: BoxFit.fill,
                             ),
                     ),
                     textGlobalBlackBold16(

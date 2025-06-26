@@ -42,7 +42,12 @@ class LastOrderState extends State<LastOrder> {
       body: SingleChildScrollView(
         child: Container(
           // height: MediaQuery.of(context).size.height,
-          color: Colors.white,
+          decoration: const BoxDecoration(
+            image: DecorationImage(
+              image: AssetImage("assets/image/Background.png"),
+              fit: BoxFit.cover, // خليها cover علشان تملى الشاشة كلها
+            ),
+          ),
           child: Column(
             children: [
               Consumer<CatProvider>(builder: (context, provider, child) {
@@ -195,7 +200,12 @@ class LastLineState extends State<LastLine> {
       body: SingleChildScrollView(
         child: Container(
           // height: MediaQuery.of(context).size.height,
-          color: Colors.white,
+          decoration: const BoxDecoration(
+            image: DecorationImage(
+              image: AssetImage("assets/image/Background.png"),
+              fit: BoxFit.cover, // خليها cover علشان تملى الشاشة كلها
+            ),
+          ),
           child: Column(
             children: [
               Consumer<CatProvider>(builder: (context, provider, child) {

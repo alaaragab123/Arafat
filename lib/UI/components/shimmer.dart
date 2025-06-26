@@ -32,7 +32,7 @@ class Skeleton2 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.all(20),
+      padding: EdgeInsets.only(top: 20,right: 0,left: 0,bottom: 20),
       child: Container(
         height: height,
         width: width,
@@ -45,10 +45,12 @@ class Skeleton2 extends StatelessWidget {
           child: Column(
             children: [
               Image.asset(
-                "assets/image/—Pngtree—daily shopping cart_5398373.png",
+                "assets/image/er.jpg",
                 width: widthImage,
                 height: heightImage,
+                fit: BoxFit.fill,
               ),
+              SizedBox(height: 10,),
               Progress(),
             ],
           ),

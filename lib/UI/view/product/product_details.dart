@@ -56,8 +56,8 @@ class ProductDetailsState extends State<ProductDetails> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey.shade100,
       appBar: barPage(context, widget.productModel.displayName, 1),
+      backgroundColor: Colors.white,
       // padding: EdgeInsets.zero,
       body: Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -74,9 +74,14 @@ class ProductDetailsState extends State<ProductDetails> {
 
           Expanded(
             child: Container(
-              decoration: BoxDecoration(
-                  color: AppColor.white,
-                  borderRadius: BorderRadius.all(Radius.circular(35))),
+
+                decoration: const BoxDecoration(
+                  image: DecorationImage(
+                    image: AssetImage("assets/image/Background.png"),
+                    fit: BoxFit.cover, // خليها cover علشان تملى الشاشة كلها
+                  ),
+
+                  ),
               child: SingleChildScrollView(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,

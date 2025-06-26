@@ -72,116 +72,128 @@ class SubSubdepartmentState extends State<SubSubdepartment> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: barPage(context, widget.name, 1),
-      body: SingleChildScrollView(
-        child: Container(
-          alignment: Alignment.topRight,
-          child: Column(children: [
-            Consumer<CatProvider>(builder: (context, provider, child) {
-              if (provider.listCompanyState.hasData) {
-                if (provider.listCompanyState.data!.isNotEmpty) {
-                  return Row(children: [
-                    textGlobalBlackBold16(context: context, text: "الشركات")
-                  ]);
-                } else {
-                  return const SizedBox(height: 0);
-                }
-              } else {
-                return const SizedBox(height: 0);
-              }
-            }),
-            Consumer<CatProvider>(builder: (context, provider, child) {
-              if (provider.listCompanyState.hasData) {
-                if (provider.listCompanyState.data!.isNotEmpty) {
-                  return SizedBox(
-                      height: 120,
-                      child: SubView(
-                        name: widget.name,
-                      ));
-                } else {
-                  return const SizedBox(height: 0);
-                }
-              } else {
-                return const SizedBox(height: 0);
-              }
-            }),
-            Consumer<CatProvider>(builder: (context, provider, child) {
-              if (provider.listCompanyState.hasData) {
-                if (provider.listCompanyState.data!.isNotEmpty) {
-                  return Column(
-                    children: const [
-                      SizedBox(
-                        height: 20,
-                      ),
-                      Divider(
-                        color: Colors.grey,
-                        thickness: 1,
-                      )
-                    ],
-                  );
-                } else {
-                  return const SizedBox(height: 0);
-                }
-              } else {
-                return const SizedBox(height: 0);
-              }
-            }),
+      body: Stack(
+        children: [
+          Container(
+            decoration: const BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage("assets/image/Background.png"),
+                fit: BoxFit.cover, // خليها cover علشان تملى الشاشة كلها
+              ),
+            ),
+          ),
+          SingleChildScrollView(
+            child: Container(
+              alignment: Alignment.topRight,
+              child: Column(children: [
+                Consumer<CatProvider>(builder: (context, provider, child) {
+                  if (provider.listCompanyState.hasData) {
+                    if (provider.listCompanyState.data!.isNotEmpty) {
+                      return Row(children: [
+                        textGlobalBlackBold16(context: context, text: "الشركات")
+                      ]);
+                    } else {
+                      return const SizedBox(height: 0);
+                    }
+                  } else {
+                    return const SizedBox(height: 0);
+                  }
+                }),
+                Consumer<CatProvider>(builder: (context, provider, child) {
+                  if (provider.listCompanyState.hasData) {
+                    if (provider.listCompanyState.data!.isNotEmpty) {
+                      return SizedBox(
+                          height: 120,
+                          child: SubView(
+                            name: widget.name,
+                          ));
+                    } else {
+                      return const SizedBox(height: 0);
+                    }
+                  } else {
+                    return const SizedBox(height: 0);
+                  }
+                }),
+                Consumer<CatProvider>(builder: (context, provider, child) {
+                  if (provider.listCompanyState.hasData) {
+                    if (provider.listCompanyState.data!.isNotEmpty) {
+                      return Column(
+                        children: const [
+                          SizedBox(
+                            height: 20,
+                          ),
+                          Divider(
+                            color: Colors.grey,
+                            thickness: 1,
+                          )
+                        ],
+                      );
+                    } else {
+                      return const SizedBox(height: 0);
+                    }
+                  } else {
+                    return const SizedBox(height: 0);
+                  }
+                }),
 
-            ///////////////////////--------/////////////////////////////////
-            Consumer<CatProvider>(builder: (context, provider, child) {
-              if (provider.listproductState.hasData) {
-                if (provider.listproductState.data!.isNotEmpty) {
-                  return Container(
-                    child: GridView.builder(
-                      primary: true,
-                      shrinkWrap: true,
-                      addAutomaticKeepAlives: true,
-                      scrollDirection: Axis.vertical,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemCount: provider.listproductState.data!.length,
-                      gridDelegate:
+                ///////////////////////--------/////////////////////////////////
+                Consumer<CatProvider>(builder: (context, provider, child) {
+                  if (provider.listproductState.hasData) {
+                    if (provider.listproductState.data!.isNotEmpty) {
+                      return Container(
+                        child: GridView.builder(
+                          primary: true,
+                          shrinkWrap: true,
+                          addAutomaticKeepAlives: true,
+                          scrollDirection: Axis.vertical,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemCount: provider.listproductState.data!.length,
+                          gridDelegate:
                           const SliverGridDelegateWithFixedCrossAxisCount(
                               crossAxisCount: 2),
-                      itemBuilder: (BuildContext context, int index) {
-                        return Row(children: [
-                          GestureDetector(
-                              onTap: () {},
-                              child: ProductWidget(
-                                  cataModel:
+                          itemBuilder: (BuildContext context, int index) {
+                            return Row(children: [
+                              GestureDetector(
+                                  onTap: () {},
+                                  child: ProductWidget(
+                                      cataModel:
                                       provider.listproductState.data![index],
-                                  index: index)),
-                          const SizedBox(height: 50)
-                        ]);
-                      },
-                    ),
-                  );
-                } else {
-                  return Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Image.asset(
-                          "assets/image/—Pngtree—vector supermarket shopping cart_1460253.png"),
-                      textGlobalBlackBold25(
-                          context: context, text: "لم تتوفر منتجات"),
-                    ],
-                  );
-                }
-              } else {
-                return Center(
-                    child: Padding(
-                        padding: const EdgeInsets.all(20),
-                        child: Skeleton2(
-                          height: 600,
-                          width: MediaQuery.of(context).size.width - 20,
-                          widthImage: MediaQuery.of(context).size.width - 100,
-                          heightImage: 400,
-                        )));
-              }
-            }),
-            const SizedBox(
-              height: 85,
-            )
-          ]),
-        ),
+                                      index: index)),
+                              const SizedBox(height: 50)
+                            ]);
+                          },
+                        ),
+                      );
+                    } else {
+                      return Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Image.asset(
+                              "assets/image/—Pngtree—vector supermarket shopping cart_1460253.png"),
+                          textGlobalBlackBold25(
+                              context: context, text: "لم تتوفر منتجات"),
+                        ],
+                      );
+                    }
+                  } else {
+                    return Center(
+                        child: Padding(
+                            padding: const EdgeInsets.only(top: 40,bottom: 20,left: 0,right: 0),
+                            child: Skeleton2(
+                              height: 600,
+                              width: MediaQuery.of(context).size.width,
+                              widthImage: MediaQuery.of(context).size.width,
+                              heightImage: 400,
+                            )));
+                  }
+                }),
+                const SizedBox(
+                  height: 85,
+                )
+              ]),
+            ),
+          ),
+        ],
       ),
       floatingActionButton: Consumer<CatProvider>(
         builder: (context, provider, child) {

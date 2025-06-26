@@ -47,38 +47,47 @@ class ProfileBody extends StatelessWidget {
 
           // padding: EdgeInsets.zero,
           // showAppBar: false,
-          body: Container(
-            decoration: BoxDecoration(
-                image: DecorationImage(
-                    image: AssetImage(
-                        "assets/image/—Pngtree—vector supermarket shopping cart_1460253.png"),
-                    fit: BoxFit.cover)),
-            child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  FieldBody(
-                    value: provider.companyGeneralState.data!.name,
-                    keey: "اسم الشركه",
+          body: Stack(
+            children: [
+
+              Container(
+                decoration: const BoxDecoration(
+                  image: DecorationImage(
+                    image: AssetImage("assets/image/Background.png"),
+                    fit: BoxFit.cover, // خليها cover علشان تملى الشاشة كلها
                   ),
-                  FieldBody(
-                      value: provider.companyGeneralState.data!.website,
-                      keey: "ويب سايت"),
-                  FieldBody(
-                    value: provider.companyGeneralState.data!.street,
-                    keey: "الشارع",
-                  ),
-                  FieldBody(
-                    value: provider.companyGeneralState.data!.phone,
-                    keey: "التليفون",
-                  ),
-                  FieldBody(
-                    value: provider.companyGeneralState.data!.city,
-                    keey: "المدينه",
-                  ),
-                ],
+                ),
               ),
-            ),
-          ),
+              Container(
+
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      FieldBody(
+                        value: provider.companyGeneralState.data!.name,
+                        keey: "اسم الشركه",
+                      ),
+                      FieldBody(
+                          value: provider.companyGeneralState.data!.website,
+                          keey: "ويب سايت"),
+                      FieldBody(
+                        value: provider.companyGeneralState.data!.street,
+                        keey: "الشارع",
+                      ),
+                      FieldBody(
+                        value: provider.companyGeneralState.data!.phone,
+                        keey: "التليفون",
+                      ),
+                      FieldBody(
+                        value: provider.companyGeneralState.data!.city,
+                        keey: "المدينه",
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          )
         );
       } else {
         return Progress();

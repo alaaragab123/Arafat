@@ -60,50 +60,59 @@ class ProfileBody extends StatelessWidget {
           appBar: barPage(context, "حسابك الشخصي", 0),
           // padding: EdgeInsets.zero,
           // showAppBar: false,
-          body: Container(
-            decoration: BoxDecoration(
-                image: DecorationImage(
-                    image: AssetImage(
-                        "assets/image/—Pngtree—vector supermarket shopping cart_1460253.png"),
-                    fit: BoxFit.cover)),
-            child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  Field(
-                    value: provider.userState.data!.name,
-                    keey: "الاسم الشخصي",
-                    index: 0,
-                  ),
-                  Field(
-                    value: provider.userState.data!.email,
-                    keey: "الايميل",
-                    index: 1,
-                  ),
-                  //    Field(value: provider.userState.data!.countryName, keey: "الدوله",index: 3),
-                  //  Field(value: provider.userState.data!.stateName, keey: "المحافظه",index: 2,),
-                  Field(
-                    value: provider.userState.data!.street,
-                    keey: "الشارع",
-                    index: 4,
-                  ),
-                  Field(
-                    value: provider.userState.data!.stateName,
-                    keey: "المنطقة",
-                    index: 3,
-                  ),
+          body: Stack(
+            children: [
 
-                  Field(
-                    value: provider.userState.data!.phone,
-                    keey: "التليفون",
-                    index: 2,
+              Container(
+                decoration: const BoxDecoration(
+                  image: DecorationImage(
+                    image: AssetImage("assets/image/Background.png"),
+                    fit: BoxFit.cover, // خليها cover علشان تملى الشاشة كلها
                   ),
-
-                  // customShowAllScreen("الاقتراحات"),
-                  // SuggestWidget()
-                ],
+                ),
               ),
-            ),
-          ),
+              Container(
+
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      Field(
+                        value: provider.userState.data!.name,
+                        keey: "الاسم الشخصي",
+                        index: 0,
+                      ),
+                      Field(
+                        value: provider.userState.data!.email,
+                        keey: "الايميل",
+                        index: 1,
+                      ),
+                      //    Field(value: provider.userState.data!.countryName, keey: "الدوله",index: 3),
+                      //  Field(value: provider.userState.data!.stateName, keey: "المحافظه",index: 2,),
+                      Field(
+                        value: provider.userState.data!.street,
+                        keey: "الشارع",
+                        index: 4,
+                      ),
+                      Field(
+                        value: provider.userState.data!.stateName,
+                        keey: "المنطقة",
+                        index: 3,
+                      ),
+
+                      Field(
+                        value: provider.userState.data!.phone,
+                        keey: "التليفون",
+                        index: 2,
+                      ),
+
+                      // customShowAllScreen("الاقتراحات"),
+                      // SuggestWidget()
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          )
         );
       } else {
         return Progress();
