@@ -42,8 +42,7 @@ class AddsWidget extends StatelessWidget {
               i++)
             validationService.listPromoGeneralState.data![i].imageDisplay == ""
                 ? Image.asset(
-                    'assets/image/gg.png',
-
+                    'assets/image/homee.png',
 
               width: double.infinity,
               fit: BoxFit.fill,

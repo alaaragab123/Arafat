@@ -31,8 +31,8 @@ android {
         applicationId = "com.arafat.arafat"
         minSdkVersion 24
         targetSdkVersion 34
-        versionCode = 6 // رقم الإصدار الخاص بالتطبيق.
-        versionName = "2.2.4" // اسم الإصدار الخاص بالتطبيق.
+        versionCode = 7 // رقم الإصدار الخاص بالتطبيق.
+        versionName = "2.2.5" // اسم الإصدار الخاص بالتطبيق.
         multiDexEnabled = true
     }
 
