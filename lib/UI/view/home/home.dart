@@ -179,7 +179,7 @@ class HomeScreenState extends State<HomeScreen> {
                         ),
 
                   Image.asset(
-                    "assets/image/ty.jpg",
+                    "assets/image/ic_launcher.png",
                     height: 180,
                   ),
                 ],
