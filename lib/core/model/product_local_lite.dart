@@ -12,7 +12,8 @@ class Product {
   final String time;
 late int count=0;
 late int idApi;
-  static final columns = ["id", "name", "description", "price","unit","idProduct","priceList","idApi", "image","quantity","time","count"];
+  late double discount = 0.0; // ← هنا أضفنا الخصم
+  static final columns = ["id", "name", "description", "price","unit","idProduct","priceList","idApi", "image","quantity","time","count", "discount"];
   Product({required this.id,
    required this.count,
     required this.quantity,
@@ -23,7 +24,7 @@ late int idApi;
     required this.idApi,
     required this.listPrice,
 
-    required this.description,required this.price,required this.image});
+    required this.description,required this.price,required this.image,this.discount = 0.0});
   factory Product.fromMap(data) {
 
     return Product(
@@ -39,6 +40,7 @@ late int idApi;
       description:  data['description'],
        price:  data['price'].toDouble(),
        image: data['image'],
+      discount: data['discount']?.toDouble() ?? 0.0,
     );
   }
   Map<String, dynamic> toMap() => {
@@ -48,11 +50,12 @@ late int idApi;
     "price": price,
     "idApi": id,
     "time":time,
-    "image": image
+    "image": image,
+    "discount": discount
   };
 
   @override
   String toString() {
-    return 'Product(id: $id, name: $name, description: $description, price: $price, image: $image, idProduct: $idProduct, quantity: $quantity, unit: $unit, listPrice: $listPrice, time: $time, count=0: $count=0, idApi: $idApi)';
+    return 'Product(id: $id, name: $name, description: $description, price: $price, image: $image, idProduct: $idProduct, quantity: $quantity, unit: $unit, listPrice: $listPrice, time: $time, count=0: $count=0, idApi: $idApi, discount: $discount)';
   }
 }

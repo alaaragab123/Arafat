@@ -17,6 +17,7 @@ import 'package:arafat/core/provider/user_provider.dart';
 import 'package:arafat/core/reusaple_componant/navigator.dart';
 
 import 'package:arafat/core/theme/app_colors.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../drawer.dart';
@@ -169,8 +170,11 @@ class HomeScreenState extends State<HomeScreen> {
                           context: context,
                           icon: Icons.exit_to_app,
                           text: 'تسجيل الخروج',
-                          onTap: () {
+                          onTap: () async{
                             CacheHelper.removeData(key: "token");
+                            final prefs = await SharedPreferences.getInstance();
+                            await prefs.remove('user_id');
+
                             provider.listen();
                             //    AppNavigator.navigateTo(context, Profile ());
                           })

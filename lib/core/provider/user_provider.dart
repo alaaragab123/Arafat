@@ -1,3 +1,4 @@
+import 'package:arafat/core/network/remote/serviceshandler.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:arafat/core/data/user_data.dart';
@@ -106,7 +107,8 @@ class UserProvider extends ChangeNotifier {
   }
 
   List<ValidationItem> valdation = [];
-
+  int selectedSalesPersonId = 0;
+  List<Map<String, dynamic>> salesPersonsList = [];
   createCustomer(
       {required String password,
       required String name,
@@ -128,13 +130,13 @@ class UserProvider extends ChangeNotifier {
       valdation.add(phoneValdationItem);
     }
 
-    if (validateEmail(email) == false) {
-      emailValdationItem = ValidationItem(
-          value: email,
-          error: "يرجي ادخال رقم التليفون مكون من١١ رقم",
-          vasibilty: true);
-      valdation.add(emailValdationItem);
-    }
+    // if (validateEmail(email) == false) {
+    //   emailValdationItem = ValidationItem(
+    //       value: email,
+    //       error: "يرجي ادخال رقم التليفون مكون من١١ رقم",
+    //       vasibilty: true);
+    //   valdation.add(emailValdationItem);
+    // }
 
     if (street.isEmpty) {
       streetValdationItem = ValidationItem(
@@ -166,7 +168,9 @@ class UserProvider extends ChangeNotifier {
           countryId: country.id,
           phone: phone,
           stateName: state.name,
-          street: street);
+          street: street,
+          userId: selectedSalesPersonId,
+      );
       var response = await userData.createCustomer(userModel, password);
 
       return response;
@@ -174,6 +178,12 @@ class UserProvider extends ChangeNotifier {
       notifyListeners();
       return 1;
     }
+  }
+
+  Future<void> getSalesPersons() async {
+    var response = await ServicesHandler().getService(urlSuffix: "get_salespersons");
+    salesPersonsList = List<Map<String, dynamic>>.from(response['result']);
+    notifyListeners();
   }
 
   updateCustomer() async {

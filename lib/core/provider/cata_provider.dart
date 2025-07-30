@@ -1,3 +1,5 @@
+import 'package:arafat/core/model/discount_sheet_model.dart';
+import 'package:arafat/core/network/remote/serviceshandler.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:arafat/core/data/cata_data.dart';
 import 'package:arafat/core/model/catageory_model.dart';
@@ -8,6 +10,7 @@ import 'package:arafat/core/model/product_model.dart';
 import 'package:arafat/core/model/product_varients_model.dart';
 import 'package:arafat/core/model/providergeneralstate.dart';
 import 'package:arafat/core/model/subdepmodel.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class CatProvider extends ChangeNotifier {
   late ProviderGeneralState<List<CatModel>> listCatGeneralState =
@@ -18,6 +21,8 @@ class CatProvider extends ChangeNotifier {
       ProviderGeneralState(waiting: true);
   late ProviderGeneralState<List<ProductModel>> listproductState =
       ProviderGeneralState(waiting: true);
+  late ProviderGeneralState<List<ProductVarints>> listproductStatevar =
+  ProviderGeneralState(waiting: true);
   late ProviderGeneralState<List<SubDepModel>> listCompanyState =
       ProviderGeneralState(waiting: true);
   late ProviderGeneralState<List<ProductPrice>> listProductPrice =
@@ -64,6 +69,39 @@ class CatProvider extends ChangeNotifier {
     getCompanyList = await catData.getCompany(id);
     listCompanyState =
         ProviderGeneralState(data: getCompanyList, hasData: true);
+    notifyListeners();
+  }
+  List<DiscountSheetModel> discountList = [];
+  ProviderGeneralState<List<DiscountSheetModel>> discountState = ProviderGeneralState(waiting: false);
+
+  Future<void> getDiscountSheet() async {
+    discountState = ProviderGeneralState(waiting: true);
+    notifyListeners();
+
+    try {
+      var response = await ServicesHandler().getService(
+        urlSuffix: "get_discount_sheet",
+      );
+
+      List<DiscountSheetModel> loadedDiscounts = [];
+
+      for (var item in response["result"]) {
+        loadedDiscounts.add(DiscountSheetModel.fromJson(item));
+      }
+
+      discountList = loadedDiscounts;
+
+      discountState = ProviderGeneralState(
+        data: discountList,
+        hasData: true,
+      );
+    } catch (e) {
+      discountState = ProviderGeneralState(
+        error: e.toString(),
+        hasError: true,
+      );
+    }
+
     notifyListeners();
   }
 
@@ -150,28 +188,55 @@ class CatProvider extends ChangeNotifier {
     }
     notifyListeners();
   }
+  double getDiscountPercentage(double total, List<DiscountSheetModel> discountList) {
+    for (var sheet in discountList) {
+      if (total >= sheet.amountFrom && total <= sheet.amountTo) {
+        return sheet.percentage;
+      }
+    }
+
+    // لو السعر أكبر من كل الشرائح، نستخدم آخر شريحة
+    if (discountList.isNotEmpty && total > discountList.last.amountTo) {
+      return discountList.last.percentage;
+    }
+
+    return 0.0;
+  }
 
   salesOrder(idUser, deliveryCost, deliveryItem) async {
     try {
       List<String> cartSales = [];
 
-      // إضافة المنتجات الموجودة في السلة
+      // 1. حساب إجمالي الطلب قبل الخصم
+      double totalBeforeDiscount = 0.0;
+      for (int i = 0; i < listCartState.data!.length; i++) {
+        double lineTotal = listCartState.data![i].price * listCartState.data![i].count;
+        totalBeforeDiscount += lineTotal;
+      }
+
+      // 2. حساب نسبة الخصم على إجمالي الفاتورة
+      double discountPercentage = getDiscountPercentage(totalBeforeDiscount, discountList);
+
+      // 3. إضافة المنتجات مع نفس نسبة الخصم
       for (int i = 0; i < listCartState.data!.length; i++) {
         String productId =
             '{ "product_id" : ${listCartState.data![i].idProduct.toString()} ,'
             '"product_uom":${listCartState.data![i].unit.toString()},'
             '"product_uom_qty" : ${listCartState.data![i].count.toString()},'
-            '"price_unit" : ${listCartState.data![i].price} }';
+            '"price_unit" : ${listCartState.data![i].price},'
+            '"discount" : $discountPercentage }';
+
         cartSales.add(productId);
       }
 
-      // إضافة التوصيل كمنتج في order_line
+      // 4. إضافة التوصيل كمنتج في order_line (بدون خصم)
       if (double.parse(deliveryCost) > 0) {
         String deliveryProduct =
             '{ "product_id" : ${deliveryItem.toString()} ,'
             '"product_uom": 1,'
             '"product_uom_qty" : 1,'
-            '"price_unit" : ${double.parse(deliveryCost)} }';
+            '"price_unit" : ${double.parse(deliveryCost)},'
+            '"discount" : 0 }';
 
         cartSales.add(deliveryProduct);
       }
@@ -180,8 +245,11 @@ class CatProvider extends ChangeNotifier {
       print("cartdelivery cost: $deliveryCost");
       print("cartSales ثثث: $deliveryItem");
 
+      final prefs = await SharedPreferences.getInstance();
+      int? userId = prefs.getInt("user_id");
+      print("👤 current user_id: $userId");
 
-      final response = await catData.salesOrder(idUser, cartSales, deliveryCost, deliveryItem);
+      final response = await catData.salesOrder(idUser, cartSales, deliveryCost, deliveryItem, userId);
 
       if (response == 200) {
         listCartState.data = [];
@@ -194,6 +262,7 @@ class CatProvider extends ChangeNotifier {
       rethrow;
     }
   }
+
 
 
   getCart() async {

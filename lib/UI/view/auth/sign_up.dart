@@ -25,6 +25,17 @@ class SignUpScreenState extends State<SignUpScreen> {
   final TextEditingController controllerStreet = TextEditingController();
   final TextEditingController controllerEmail = TextEditingController();
   //final TextEditingController  controller
+  late UserProvider validationService;
+  // @override
+  // void didChangeDependencies() {
+  //   super.didChangeDependencies();
+  //   validationService = Provider.of<UserProvider>(context, listen: false);
+  //
+  //   validationService.getSalesPersons();
+  //   validationService.getLookupsCountry("country");
+  //   validationService.getLookupsState("state");
+  // }
+
   @override
   void initState() {
     // TODO: implement initState
@@ -36,9 +47,16 @@ class SignUpScreenState extends State<SignUpScreen> {
   init() async {
     final validationService = Provider.of<UserProvider>(context, listen: false);
 
+    // استدعاء المناديب
+    await validationService.getSalesPersons();
+
+    // استدعاء بيانات الدول
     await validationService.getLookupsCountry("country");
+
+    // استدعاء بيانات المناطق
     await validationService.getLookupsState("state");
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -82,12 +100,12 @@ class SignUpScreenState extends State<SignUpScreen> {
                       height: 10,
                     ),
 
-                    validationService.emailValdationItem.vasibilty == true
-                        ? textGlobalBlackNormal16(
-                            context: context, text: "يرجي اذخال الايميل صحيح")
-                        : SizedBox(
-                            height: 0,
-                          ),
+                    // validationService.emailValdationItem.vasibilty == true
+                    //     ? textGlobalBlackNormal16(
+                    //         context: context, text: "يرجي اذخال الايميل صحيح")
+                    //     : SizedBox(
+                    //         height: 0,
+                    //       ),
                     Padding(
                         padding: const EdgeInsets.all(20),
                         child: textField(
@@ -172,6 +190,33 @@ class SignUpScreenState extends State<SignUpScreen> {
                             bottomSheetGlobal(context: context, flag: false);
                           }
                         }),
+                    Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: Consumer<UserProvider>(
+                        builder: (context, provider, child) {
+                          return DropdownButtonFormField<int>(
+                            decoration: InputDecoration(
+                              labelText: 'اختر المندوب',
+                              border: OutlineInputBorder(),
+                              prefixIcon: Icon(Icons.person_outline),
+                            ),
+                            value: provider.selectedSalesPersonId == 0 ? null : provider.selectedSalesPersonId,
+                            items: provider.salesPersonsList.map((salesPerson) {
+                              return DropdownMenuItem<int>(
+                                value: salesPerson['id'],
+                                child: Text(salesPerson['name']),
+                              );
+                            }).toList(),
+                            onChanged: (value) {
+                              provider.selectedSalesPersonId = value!;
+                              provider.notifyListeners();
+                            },
+                          );
+                        },
+                      ),
+                    ),
+
+
 
                     Padding(
                       padding: const EdgeInsets.only(left: 20, right: 20),

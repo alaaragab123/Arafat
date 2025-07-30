@@ -1,4 +1,5 @@
 import 'package:arafat/core/model/catageory_model.dart';
+import 'package:arafat/core/model/discount_sheet_model.dart';
 import 'package:arafat/core/model/last_order_model.dart';
 import 'package:arafat/core/model/line_Model.dart';
 import 'package:arafat/core/model/product_local_lite.dart';
@@ -68,14 +69,16 @@ class CatData {
     }
   }
 
-  salesOrder(id, productId, deliveryItem, deliveryCost) async {
+  salesOrder(id, productId, deliveryItem, deliveryCost, userId) async {
     try {
       print(".......");
       print(deliveryCost);
+      String userParam = (userId != null && userId != 0) ? "&user_id=${userId}" : "";
+
 
       var response = await ServicesHandler().getService(
           urlSuffix:
-              'sales_order?name=${id.toString()}&order_line=${productId.toString()}');
+              'sales_order?name=${id.toString()}&order_line=${productId.toString()}$userParam');
       print(response);
 
       return 200;
@@ -231,6 +234,28 @@ class CatData {
       return listSub;
     } catch (ex) {}
   }
+
+  Future<List<DiscountSheetModel>> getDiscountSheet() async {
+    try {
+      List<DiscountSheetModel> list = [];
+
+      var response = await ServicesHandler().getService(
+        urlSuffix: "get_discount_sheet",
+      );
+      print(response);
+
+      response["result"].forEach((v) {
+        DiscountSheetModel model = DiscountSheetModel.fromJson(v);
+        list.add(model);
+      });
+
+      return list;
+    } catch (ex) {
+      print("Error in getDiscountSheet: $ex");
+      return [];
+    }
+  }
+
 
   getSubSubItemByDiscount() async {
     List<ProductModel> listItem = [];

@@ -12,6 +12,7 @@ import 'package:arafat/core/provider/user_provider.dart';
 import 'package:arafat/core/reusaple_componant/navigator.dart';
 import 'package:arafat/core/theme/app_colors.dart';
 import 'package:arafat/helper/costant/constant.dart';
+import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:visibility_detector/visibility_detector.dart';
@@ -276,6 +277,25 @@ class _ProductWidgetState extends State<ProductWidget> {
       },
       child: GestureDetector(
         onTap: () {
+          var variant = widget.cataModel!.productVariants[0];
+
+          double qtyAvailable = double.tryParse(variant['qty_available'].toString()) ?? 0;
+          double limitOnHandQuantity = double.tryParse(variant['limit on hand quantity'].toString()) ?? 0;
+
+          int nextCount = productCount + 1;
+          double remaining = qtyAvailable - nextCount;
+
+          if (limitOnHandQuantity != 0 && remaining < limitOnHandQuantity) {
+            AwesomeDialog(
+              context: context,
+              dialogType: DialogType.warning,
+              animType: AnimType.rightSlide,
+              title: 'الكمية غير متاحة',
+              desc: 'لا يمكن إضافة الكمية المطلوبة لأن المخزون المتبقي أقل من الحد الأدنى.',
+              btnOkOnPress: () {},
+            ).show();
+            return;
+          }
           if ((widget.cataModel!.variantsCount != 1 ||
                   widget.cataModel!.unitsMulti == true) ||
               (widget.cataModel!.variantsCount != 1 &&
@@ -307,7 +327,8 @@ class _ProductWidgetState extends State<ProductWidget> {
                       displayName: "",
                       imageDisplay: "",
                       unitOfMeasure: '',
-                      qtyAvailable: '',
+                      qtyAvailable: 0.0,
+                      limitOnHandQuantity: 0.0,
                       des: '',
                       id: 12,
                       unitOfMeasureId: 12),
@@ -357,66 +378,71 @@ class _ProductWidgetState extends State<ProductWidget> {
                                 radius: 15,
                                 backgroundColor: AppColor.greenColor,
                                 child: IconButton(
-                                  onPressed: () async {
-                                    provider.addCounter(widget.index, 0);
-                                    productCount++;
-                                    var product =
-                                        await provider.getProductByIdCart(
-                                            widget.cataModel!.id);
+                                    onPressed: () async {
+                                      var variant = widget.cataModel!.productVariants[0];
 
-                                    // null mean the first time inserted to cart
-                                    if (product == null) {
-                                      provider.addCart(Product(
+                                      double qtyAvailable = double.tryParse(variant['qty_available'].toString()) ?? 0;
+                                      double limitOnHandQuantity = double.tryParse(variant['limit on hand quantity'].toString()) ?? 0;
+
+                                      int nextCount = productCount + 1;
+                                      double remaining = qtyAvailable - nextCount;
+
+                                      if (limitOnHandQuantity != 0 && remaining < limitOnHandQuantity) {
+                                        AwesomeDialog(
+                                          context: context,
+                                          dialogType: DialogType.warning,
+                                          animType: AnimType.rightSlide,
+                                          title: 'الكمية غير متاحة',
+                                          desc: 'لا يمكن إضافة الكمية المطلوبة لأن المخزون المتبقي أقل من الحد الأدنى.',
+                                          btnOkOnPress: () {},
+                                        ).show();
+                                        return;
+                                      }
+
+                                      // لو الشرط فوق معداش بيكمل الكود هنا
+                                      provider.addCounter(widget.index, 0);
+                                      productCount++;
+                                      var product = await provider.getProductByIdCart(widget.cataModel!.id);
+
+                                      if (product == null) {
+                                        provider.addCart(Product(
                                           id: widget.cataModel!.id,
-                                          quantity:
-                                              widget.cataModel!.unitOfMeasure,
+                                          quantity: widget.cataModel!.unitOfMeasure,
                                           count: productCount,
                                           idApi: widget.cataModel!.id,
-                                          unit:
-                                              widget.cataModel!.unitOfMeasureId,
+                                          unit: widget.cataModel!.unitOfMeasureId,
                                           name: widget.cataModel!.displayName,
                                           idProduct: widget.cataModel!.id,
-                                          listPrice:
-                                              widget.cataModel!.listPrice,
-                                          time:
-                                              DateTime.now().toIso8601String(),
-                                          description:
-                                              widget.cataModel!.unitOfMeasure,
+                                          listPrice: widget.cataModel!.listPrice,
+                                          time: DateTime.now().toIso8601String(),
+                                          description: widget.cataModel!.unitOfMeasure,
                                           price: widget.cataModel!.price,
-                                          image: provider
-                                              .listproductState
-                                              .data![widget.index]
-                                              .imageDisplay));
-                                      provider
-                                          .addPrice(widget.cataModel!.price);
-                                      provider.lengthCart(true);
-                                    } else {
-                                      provider.updateCart(Product(
+                                          image: provider.listproductState.data![widget.index].imageDisplay,
+                                        ));
+                                        provider.addPrice(widget.cataModel!.price);
+                                        provider.lengthCart(true);
+                                      } else {
+                                        provider.updateCart(Product(
                                           id: widget.cataModel!.id,
-                                          quantity:
-                                              widget.cataModel!.unitOfMeasure,
-                                          listPrice:
-                                              widget.cataModel!.listPrice,
+                                          quantity: widget.cataModel!.unitOfMeasure,
+                                          listPrice: widget.cataModel!.listPrice,
                                           count: productCount,
                                           idProduct: widget.cataModel!.id,
                                           idApi: widget.cataModel!.id,
-                                          unit:
-                                              widget.cataModel!.unitOfMeasureId,
+                                          unit: widget.cataModel!.unitOfMeasureId,
                                           name: widget.cataModel!.displayName,
-                                          time:
-                                              DateTime.now().toIso8601String(),
+                                          time: DateTime.now().toIso8601String(),
                                           description: "",
                                           price: widget.cataModel!.price,
-                                          image: provider
-                                              .listproductState
-                                              .data![widget.index]
-                                              .imageDisplay));
+                                          image: provider.listproductState.data![widget.index].imageDisplay,
+                                        ));
+                                        provider.addPrice(widget.cataModel!.price);
+                                        provider.getCart();
+                                      }
 
-                                      provider
-                                          .addPrice(widget.cataModel!.price);
-                                      provider.getCart();
-                                    }
-                                  },
+                                      print("${widget.cataModel!.productVariants[0]['limit on hand quantity']} ططططط م ");
+                                    },
+
                                   iconSize: 10,
                                   icon: Icon(Icons.add),
                                   color: Colors.white,
